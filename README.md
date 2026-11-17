@@ -31,7 +31,7 @@ A curated studio collection by **[glitterpixely](https://github.com/glitterpixel
 
 ## Studio Desks
 
-Five focused skills for turning ideas, scripts, character sheets, and audio references into structured video and music prompts. Each skill pairs a step-by-step directing workflow with model-specific references and standalone validators.
+Seven focused skills spanning video direction, music & songcraft, Three.js rendering, and Blender production craft. Each skill pairs a step-by-step workflow with specialized references and standalone validators.
 
 <div align="center">
   <a href="#video-direction-skills"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/card-video-studio.svg" alt="Desk 01: Video Direction Studio" width="48%" /></a>
