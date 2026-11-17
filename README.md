@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/hero-banner.png" alt="Creative AI Skills Studio — Minimalist pastel desk with film clapperboard, bunny notebook, and cassette tape" width="100%" />
+<img src=".github/assets/hero-banner.png" alt="Creative AI Skills Studio — Minimalist pastel desk with film clapperboard, bunny notebook, and cassette tape" width="100%" />
 
 # ✦ Creative AI Skills Studio ✦
 
@@ -9,34 +9,34 @@
 *Video direction · Multimodal reference workflows · Original songwriting · Deterministic prompt validation*
 
 <p>
-  <a href="#choose-a-skill"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/badge-video.svg" alt="3 Video Studios" height="26" /></a>
-  <a href="#choose-a-skill"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/badge-music.svg" alt="2 Music Studios" height="26" /></a>
-  <a href="#validation"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/badge-validators.svg" alt="Python 3 Validators" height="26" /></a>
-  <a href="LICENSE"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/badge-mit.svg" alt="MIT License" height="26" /></a>
+  <a href="#choose-a-skill"><img src=".github/assets/badge-video.svg" alt="3 Video Studios" height="26" /></a>
+  <a href="#choose-a-skill"><img src=".github/assets/badge-music.svg" alt="2 Music Studios" height="26" /></a>
+  <a href="#validation"><img src=".github/assets/badge-validators.svg" alt="Python 3 Validators" height="26" /></a>
+  <a href="LICENSE"><img src=".github/assets/badge-mit.svg" alt="MIT License" height="26" /></a>
 </p>
 
 <p>
-  <a href="https://www.instagram.com/glitterpixely"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/badge-instagram.svg" alt="Instagram @glitterpixely" height="26" /></a>
-  <a href="https://x.com/glitterpixely"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/badge-x.svg" alt="X @glitterpixely" height="26" /></a>
-  <a href="https://www.tiktok.com/@glitterpixely"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/badge-tiktok.svg" alt="TikTok @glitterpixely" height="26" /></a>
+  <a href="https://www.instagram.com/glitterpixely"><img src=".github/assets/badge-instagram.svg" alt="Instagram @glitterpixely" height="26" /></a>
+  <a href="https://x.com/glitterpixely"><img src=".github/assets/badge-x.svg" alt="X @glitterpixely" height="26" /></a>
+  <a href="https://www.tiktok.com/@glitterpixely"><img src=".github/assets/badge-tiktok.svg" alt="TikTok @glitterpixely" height="26" /></a>
 </p>
 
 A curated studio collection by **[glitterpixely](https://github.com/glitterpixely)** ([Instagram](https://www.instagram.com/glitterpixely) · [X](https://x.com/glitterpixely) · [TikTok](https://www.tiktok.com/@glitterpixely)), built for directing video and music models through any AI assistant.
 
 [**Studio Desks**](#studio-desks) · [**Choose a Skill**](#choose-a-skill) · [**Model Guides**](#model-guides--research-lineage) · [**Install**](#installation) · [**Sample Briefs**](#example-briefs) · [**Validators**](#validation) · [**Contribute**](CONTRIBUTING.md)
 
-<img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/divider-pastel.svg" alt="" width="100%" />
+<img src=".github/assets/divider-pastel.svg" alt="" width="100%" />
 
 </div>
 
 ## Studio Desks
 
-Seven focused skills spanning video direction, music & songcraft, Three.js rendering, and Blender production craft. Each skill pairs a step-by-step workflow with specialized references and standalone validators.
+Five focused skills for turning ideas, scripts, character sheets, and audio references into structured video and music prompts. Each skill pairs a step-by-step directing workflow with model-specific references and standalone validators.
 
 <div align="center">
-  <a href="#video-direction-skills"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/card-video-studio.svg" alt="Desk 01: Video Direction Studio" width="48%" /></a>
+  <a href="#video-direction-skills"><img src=".github/assets/card-video-studio.svg" alt="Desk 01: Video Direction Studio" width="48%" /></a>
   &nbsp;
-  <a href="#music--songcraft-skills"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/card-music-studio.svg" alt="Desk 02: Music and Songcraft Studio" width="48%" /></a>
+  <a href="#music--songcraft-skills"><img src=".github/assets/card-music-studio.svg" alt="Desk 02: Music and Songcraft Studio" width="48%" /></a>
 </div>
 
 - **Direct the scene:** define physical action, camera trajectory, timing, reference bindings (`@Image`, `@Video`, `@Audio`), and continuity locks.
@@ -45,7 +45,7 @@ Seven focused skills spanning video direction, music & songcraft, Three.js rende
 - **Check the prompt:** run the zero-dependency Python 3 linters before generation to catch structural or reference-binding errors early.
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/divider-pastel.svg" alt="" width="100%" />
+  <img src=".github/assets/divider-pastel.svg" alt="" width="100%" />
 </div>
 
 ## Choose a Skill
@@ -67,15 +67,12 @@ Start with the model you plan to generate in. Open its `SKILL.md` for the core r
 | **[`suno-song-builder`](suno-song-builder/SKILL.md)** | **Suno v6 (`v6`, `v6-wild`, `v6-mini`)** — Original songs, hooks, stressed-meter lyrics, film/game scores, `Max Mode` / `Variety` calibration, natural-language edits, and Suno Studio workflows | [`songcraft.md`](suno-song-builder/references/songcraft.md), [`suno-controls.md`](suno-song-builder/references/suno-controls.md), [`controllable-song-research.md`](suno-song-builder/references/controllable-song-research.md) | 7-block schema & originality gate in [`SKILL.md`](suno-song-builder/SKILL.md) |
 | **[`minimax-music-30`](minimax-music-30/SKILL.md)** | **MiniMax Music 3.0** — 8-layer `Caption` design, section-tagged `Lyrics`, instrumental cues, and **1,000 bilingual genre templates** (`100 genres × 10 variants`) | [`genre-router.md`](minimax-music-30/references/genre-router.md), [`prompt-architecture.md`](minimax-music-30/references/prompt-architecture.md), [`music-generation-research.md`](minimax-music-30/references/music-generation-research.md) | [`lint_music_prompt.py`](minimax-music-30/scripts/lint_music_prompt.py), [`validate_coverage.py`](minimax-music-30/scripts/validate_coverage.py) |
 
-### 3D & Real-Time Rendering Skills
+### Companion Studio Repositories
 
-| Skill | Target Engine & Best Use | Key References | Automated Checks |
-| --- | --- | --- | --- |
-| **[`threejs-rendering`](threejs-rendering/SKILL.md)** | **Three.js (`r165–r187+`) & React Three Fiber 9.8** — Photoreal & stylized WebGPU/WebGL2 rendering, AgX/Neutral colour, HDRI/GI, fitted shadows, TSL shaders & compute, `RenderPipeline`/`pmndrs` post, OIT/TAAU/FSR1, 3DGS Gaussian splats, `BatchedMesh`/`BundleGroup`/BVH, WebXR, and gated quality loop (`G0`–`G4`) | [`00-version-gates.md`](threejs-rendering/references/00-version-gates.md), [`11-quality-loop.md`](threejs-rendering/references/11-quality-loop.md), [`14-shaders-tsl.md`](threejs-rendering/references/14-shaders-tsl.md), [`15-react-three-fiber.md`](threejs-rendering/references/15-react-three-fiber.md) | [`validate_coverage.py`](threejs-rendering/scripts/validate_coverage.py), [`physical.mjs`](threejs-rendering/scripts/physical.mjs), [`probe.mjs`](threejs-rendering/scripts/quality/probe.mjs), [`run-gates.mjs`](threejs-rendering/scripts/quality/run-gates.mjs) |
-| **[`blender-craft`](blender-craft/SKILL.md)** | **Blender 5.x (`5.0–5.1+`, `Python 3.13`, `bpy`/`bmesh`)** — Hero props, Geometry Nodes 5.x (Bundles, Closures, SDF Volume Grids, `Scene Time` FX, ecosystem scattering), EEVEE painterly/cel anime (`Shader to RGB` + depth haze + Kuwahara), `Ucupaint`/PBR baking, multi-angle AI-video graybox/turnaround plates, `+Z`→`+Y` `.glb` GPU instancing export, and `G1`–`G5` audit gates | [`00-blender5-api-and-gotchas.md`](blender-craft/references/00-blender5-api-and-gotchas.md), [`03-geometry-nodes-scatter-and-environments.md`](blender-craft/references/03-geometry-nodes-scatter-and-environments.md), [`04-materials-pbr-stylized-and-anime.md`](blender-craft/references/04-materials-pbr-stylized-and-anime.md), [`05-uvs-baking-and-glb-export.md`](blender-craft/references/05-uvs-baking-and-glb-export.md) | [`validate_coverage.py`](blender-craft/scripts/validate_coverage.py), [`blender_scene_audit.py`](blender-craft/scripts/blender_scene_audit.py) |
+3D rendering (`threejs-rendering` in [`glitterpixely/Threejs`](https://github.com/glitterpixely/Threejs)) and Blender production craft (`blender-craft` in the companion `blender-magic` repository) live in standalone repositories alongside this media prompt collection.
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/divider-pastel.svg" alt="" width="100%" />
+  <img src=".github/assets/divider-pastel.svg" alt="" width="100%" />
 </div>
 
 ## Model Guides & Research Lineage
@@ -157,7 +154,7 @@ In addition to bilingual material limits (`@Image 1` / `@图片1`), reference ro
 </details>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/divider-pastel.svg" alt="" width="100%" />
+  <img src=".github/assets/divider-pastel.svg" alt="" width="100%" />
 </div>
 
 ## Installation
@@ -208,7 +205,7 @@ No CLI or agent runtime is required:
 2. Give your brief in plain language—the assistant will follow the workflow and rules in `SKILL.md`.
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/divider-pastel.svg" alt="" width="100%" />
+  <img src=".github/assets/divider-pastel.svg" alt="" width="100%" />
 </div>
 
 ## Example Briefs
@@ -245,13 +242,14 @@ Give me a style prompt and complete lyrics in separate paste-ready blocks.
 For MiniMax Music, the [genre guide](minimax-music-30/references/genre-router.md) helps you navigate the [1,000-template library](minimax-music-30/templates). Adapt a template to the song’s premise, vocal character, and arrangement.
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/divider-pastel.svg" alt="" width="100%" />
+  <img src=".github/assets/divider-pastel.svg" alt="" width="100%" />
 </div>
 
 ## Repository Layout
 
 ```text
 skills/
+├── .github/assets/            # Pastel studio badges, hero banner, & cards
 ├── AGENTS.md                  # Repository automation & sync conventions
 ├── CONTRIBUTING.md            # Contribution & validator checklist
 ├── LICENSE                    # MIT License
@@ -260,9 +258,7 @@ skills/
 ├── h3-prompt-writing/         # MiniMax H3 audiovisual directing & linter
 ├── kling-4-prompting/         # Kling 4.0 & Flash video directing
 ├── minimax-music-30/          # MiniMax Music 3.0 + 1,000 templates & linter
-├── suno-song-builder/         # Suno v6 songwriting, controls, & Studio workflow
-├── threejs-rendering/         # Three.js r187 & R3F 9.8 rendering, TSL, & GPU quality gates
-└── blender-craft/             # Blender 5.x modeling, Geometry Nodes, anime/PBR shading, & GLB/scene audit
+└── suno-song-builder/         # Suno v6 songwriting, controls, & Studio workflow
 ```
 
 Inside each skill:
@@ -289,8 +285,6 @@ python3 minimax-music-30/scripts/lint_music_prompt.py --help
 python3 seedance-25/scripts/validate_coverage.py
 python3 h3-prompt-writing/scripts/validate_coverage.py
 python3 minimax-music-30/scripts/validate_coverage.py
-python3 threejs-rendering/scripts/validate_coverage.py
-python3 blender-craft/scripts/validate_coverage.py
 ```
 
 Follow the chosen skill’s instructions for the correct mode, duration, input files, or runtime surface. A passing prompt check establishes structural compliance; the generated video or song still needs visual or listening review.
@@ -308,9 +302,9 @@ Released under the [MIT License](LICENSE).
 <div align="center">
   <br />
   <p>
-    <a href="https://www.instagram.com/glitterpixely"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/badge-instagram.svg" alt="Instagram @glitterpixely" height="26" /></a>
-    <a href="https://x.com/glitterpixely"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/badge-x.svg" alt="X @glitterpixely" height="26" /></a>
-    <a href="https://www.tiktok.com/@glitterpixely"><img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/badge-tiktok.svg" alt="TikTok @glitterpixely" height="26" /></a>
+    <a href="https://www.instagram.com/glitterpixely"><img src=".github/assets/badge-instagram.svg" alt="Instagram @glitterpixely" height="26" /></a>
+    <a href="https://x.com/glitterpixely"><img src=".github/assets/badge-x.svg" alt="X @glitterpixely" height="26" /></a>
+    <a href="https://www.tiktok.com/@glitterpixely"><img src=".github/assets/badge-tiktok.svg" alt="TikTok @glitterpixely" height="26" /></a>
   </p>
-  <img src="https://raw.githubusercontent.com/glitterpixely/skills/assets/footer-stamp.svg" alt="crafted with care · glitterpixely studio" width="320" />
+  <img src=".github/assets/footer-stamp.svg" alt="crafted with care · glitterpixely studio" width="320" />
 </div>
