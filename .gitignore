@@ -3,6 +3,12 @@ __pycache__/
 *.py[cod]
 .env
 .env.*
+*.log
+*.pem
+*.key
+*.p12
+*credentials*
+secrets.json
 /assets/
 /optimize_skills.sh
 /.optimization_logs/
