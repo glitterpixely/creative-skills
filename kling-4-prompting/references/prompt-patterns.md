@@ -4,12 +4,24 @@ These are original craft examples, not official Kling prompts, reserved syntax, 
 
 ## Text-to-video: complete action in one shot
 
-Build one dominant event with an opening, visible change, and final state. Choose motivated movement rather than stacking lens and camera buzzwords.
+Build one dominant event with an opening, visible change, and final state in Kling's declarative present-tense caption dialect (`arXiv:2611.04916` §5.1). Use persistent entity names, concrete motion amplitude, and motivated camera movement rather than stacking vague `"cinematic"` buzzwords.
 
 Example settings: full Kling 4.0, text-to-video, 10 seconds, 16:9; subject to access.
 
 ```text
-A continuous medium-wide shot inside a small pottery studio at sunrise. A potter lifts a newly finished bowl from the wheel, turns it toward the window, notices a thin crack, then gently places it on the workbench. Their pleased smile fades into a brief, quiet disappointment. The camera slowly pushes from the spinning wheel toward their face, keeping the bowl visible until it touches the bench. Warm window light reveals wet clay and fingerprints. Hear the slowing wheel, a soft ceramic tap, and the room's quiet ambience. No dialogue or music. End on their still hand beside the bowl.
+Medium-wide shot inside a small pottery studio at sunrise, warm low sunlight entering from a tall left window. The potter in a clay-dusted linen apron lifts a freshly thrown ceramic bowl off the wheel with both hands, tilts it toward the window light, notices a hairline crack near the rim, and sets the bowl gently onto the wooden workbench. The potter's pleased smile fades into quiet disappointment. From 2.0 to 7.5 s, the camera pushes in slowly from the wheel toward the potter's face, keeping the cracked bowl in frame until it rests on the bench. Wet clay sheen and fingerprint ridges remain visible in the warm raking light. Audio: slowing wheel hum, a soft ceramic tap on wood at 7.5 s, and quiet room ambience. No dialogue or music. End with the potter's hand resting still beside the bowl.
+```
+
+## Multi-shot timestamped narrative with audio bridges (`arXiv:2611.04916` §3.1)
+
+For 10–30s narratives with cuts, follow Kling's training caption format: monotonic `SHOT N start–end s` markers, explicit transition type (`Hard cut to...` vs. fade), persistent entity names (no ambiguous pronouns), exact on-camera vs. off-screen speaker tags, and J/L-cut audio bridges across cuts. Keep total beat density realistic for the clip duration.
+
+Example settings: full Kling 4.0, text-to-video, 15 seconds, 21:9.
+
+```text
+SHOT 1 0.0–4.5 s Static wide shot of a rain-slicked harbor pier at dusk, sodium lamps reflecting on dark water and a weathered green sign reading "PIER 4 FERRY" on the wooden shelter. A red hatchback pulls in from screen right to screen left, stopping beside the shelter at 3.5 s with headlights sweeping across the wet planks. Rain patter and low tire crunch on wet timber play steadily.
+SHOT 2 4.5–10.0 s Hard cut to a medium shot inside the hatchback, dashboard amber light illuminating the woman in a yellow raincoat at the wheel. From 4.8 to 7.2 s, off screen over the dashboard radio, the harbor dispatcher says in crisp American English: "Last ferry boards in two minutes." The woman switches off the wipers, grabs a canvas duffel from the passenger seat, and pushes the driver door open. Slight push-in from 7.0 to 9.5 s. Rain grows louder as the door opens at 8.8 s.
+SHOT 3 10.0–15.0 s Hard cut to a low tracking shot from screen left as the woman in the yellow raincoat sprints along the pier toward the lit ferry ramp, duffel slung over her right shoulder, boots splashing through shallow puddles. At 12.2 s, on camera, the woman calls out: "Hold the ramp!" A deep ferry horn sounds at 13.5 s as the woman reaches the boarding gate. No music.
 ```
 
 ## Image-to-video: visible motion without scene drift
@@ -46,12 +58,27 @@ Ending: they lift the folded blue scarf from inside, smile with recognition, and
 One continuous take. Rain, footsteps, the key turning, and the locker latch are audible. No dialogue or music.
 ```
 
-## Omni: separate ownership of identity, action, camera, and style
+## Omni: separate ownership of identity, action, camera, and style (`arXiv:2611.04916` §4.2)
 
-Map roles before writing beats. If a motion reference includes unwanted costume, identity, setting, or audio, exclude those dimensions specifically. Do not repeat a long transcription of an already adequate motion reference.
+Enforce all three RGC contract rules before writing beats:
+1. **Scoped Binding**: Name which asset owns each dimension and exclude unwanted reference clothes/backgrounds **by name**.
+2. **Authority Consistency**: Do **not** re-describe intricate face geometry, voice timbre, or reference-locked details in prose—defer governed attributes to the reference unless declaring an explicit scoped override.
+3. **Residual Sufficiency**: Write out every unreferenced target fact (pose, facing direction, blocking, cuts, camera, lighting, timing, audio).
 
 ```text
-Use the character reference image for the dancer's face, braided hair, green jacket, and body proportions. Use the performance reference video only for the choreography and its rhythm, retaining the same turn, low step, and final raised-arm pose. Use the studio image for the room layout and warm sidelight. Show one dancer. Do not inherit the reference performer's appearance or background. Begin in a full-body view, track laterally to keep both feet visible through the low step, and settle into a centered full-body composition as the dancer holds the final pose. Preserve the jacket and braid through the turn. Hear the shoes contacting the wooden floor and a final exhale. No added music.
+Use the character portrait for the dancer's face, hair, jacket, and body proportions; the portrait's studio backdrop and standing pose are not referenced. Use the performance reference video only for the body, hand, and foot choreography and its rhythm, retaining the same spin, low step, and final raised-arm hold; the reference performer's face, outfit, and room are not referenced. Use the rehearsal-room image for the wood-floored layout and warm sidelight. Show one dancer. Begin in a full-body view, track laterally from left to right to keep both feet visible through the low step, and settle into a centered full-body composition as the dancer holds the final raised-arm pose. Hear shoes scuffing and planting on the wooden floor and a sharp final exhale. No added music.
+```
+
+### Omni multi-speaker scene: scoped binding, named clothing exclusions & off-screen voice persistence
+
+When combining multiple portraits with a voice reference across cuts, bind each speaker ID to its portrait and voice, exclude unwanted reference clothing by name so the scene's wardrobe takes authority cleanly, and keep off-screen speech anchored to the correct speaker ID across cuts (`arXiv:2611.04916` Fig. 4).
+
+Example settings: full Kling 4.0, Omni Reference (2 character portraits + 1 voice reference audio), 18 seconds, 16:9.
+
+```text
+SHOT 1 0.0–7.5 s Static wide shot of a dim archive room, late afternoon light slanting through high slatted blinds into faint dust haze, metal shelving along the back wall and a lit green banker's lamp on the center table. The archivist takes facial identity from the first portrait and the courier takes facial identity from the second portrait; the winter coats and scarves in both portraits are not referenced. The archivist leans over the table in a rolled-sleeve charcoal shirt, spreading a folded map; the courier sits in the right foreground in a tan utility vest, back three-quarters to the camera. The archivist speaks in the supplied voice reference from 0.8 to 6.8 s: "Every delivery on this ledger stopped on the same night."
+SHOT 2 7.5–12.5 s Hard cut to a static medium shot of the archivist, side-lit from the right with the metal shelving behind. The archivist, on camera, taps the map twice and says (8.2–11.8 s): "Look at the stamp. That ink is fresh."
+SHOT 3 12.5–18.0 s Hard cut to a static medium shot of the courier, green lamp glow on the left cheek and "RECORDS ROOM" reversed on the frosted door glass behind. The courier lowers their gaze to the table, mouth closed, nodding once while the archivist, off screen, speaks in the same supplied voice reference (13.6–17.2 s): "Take the north stairs before anyone checks the log." Quiet paper rustle and room tone throughout. No music.
 ```
 
 ### White-model, depth, wireframe, and layout references

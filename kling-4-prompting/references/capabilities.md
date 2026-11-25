@@ -6,7 +6,12 @@ Read directly in the browser on **2026-09-28**. The page's complete textual spec
 
 ## Availability and model boundary
 
-The introduction announces full Kling 4.0 for October and limited Kling 4.0 Flash early access beginning September 28. In context, these are 2026 dates. Account eligibility, regional access, pricing, and actual UI controls are not established by the article. Recheck the official source and target surface when current availability matters.
+The primary release note (`2026-09-28`) announced full Kling 4.0 for October and limited Kling 4.0 Flash early access beginning September 28, 2026.
+
+**2026-11-24 Rollout Status Addendum (secondary web verification, not a re-read of a newer official spec table):**
+- **Global Availability**: Full Kling 4.0 launched broadly on **October 15, 2026** with the unified all-in-one creation box; developer/partner API routes for Kling 4.0 and Kling 4.0 Flash appeared in early November 2026 (exact API schemas, parameter names, and per-tier limits remain surface-dependent—verify on the live endpoint rather than inventing fields).
+- **Still Staged / Verify Live**: **10-bit HDR (1080p/4K)** and **repeated video extension up to 2 minutes (forward/backward)** continued to be documented as *coming soon* / staged rollout across Oct–Nov 2026 coverage. Do not promise either feature as live without checking the user's active Kling UI/account.
+- **Unresolved Items**: Account eligibility, regional access, pricing, and exact Flash feature parity beyond the audited Sep 28 table still require live surface verification.
 
 The full-model table is broader than the Flash table. A capability omitted from the Flash table is **not confirmed for Flash by this source**; omission alone is not proof it is unsupported.
 
