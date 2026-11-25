@@ -31,7 +31,7 @@ A curated studio collection by **[glitterpixely](https://github.com/glitterpixel
 
 ## Studio Desks
 
-Five focused skills for turning ideas, scripts, character sheets, and audio references into structured video and music prompts. Each skill pairs a step-by-step directing workflow with model-specific references and standalone validators.
+Six focused skills for turning ideas, scripts, character sheets, reference stills, and audio references into structured video, image, and music prompts. Each skill pairs a step-by-step directing workflow with model-specific references and standalone validators.
 
 <div align="center">
   <a href="#video-direction-skills"><img src=".github/assets/card-video-studio.svg" alt="Desk 01: Video Direction Studio" width="48%" /></a>
@@ -58,7 +58,8 @@ Start with the model you plan to generate in. Open its `SKILL.md` for the core r
 | --- | --- | --- | --- |
 | **[`seedance-25`](seedance-25/SKILL.md)** | **Seedance 2.5 (`dreamina-seedance-2-5-260628`)** — Multi-shot video generation (4–30s & 30–180s Long Video), up to 50 `@` references, storyboards, `8n+1` localized edits, and `.mov` extensions | [`source-boundaries.md`](seedance-25/references/source-boundaries.md), [`prompt-architecture.md`](seedance-25/references/prompt-architecture.md), [`desk-prompt-patterns.md`](seedance-25/references/desk-prompt-patterns.md), [`desk-continuity-and-coverage.md`](seedance-25/references/desk-continuity-and-coverage.md), [`research-mechanics.md`](seedance-25/references/research-mechanics.md) | [`prompt_lint.py`](seedance-25/scripts/prompt_lint.py), [`validate_coverage.py`](seedance-25/scripts/validate_coverage.py) |
 | **[`h3-prompt-writing`](h3-prompt-writing/SKILL.md)** | **MiniMax H3** — Audiovisual scene direction, first/last frame interpolation, multimodal `@` asset binding, and delta-only video edits | [`model-contract.md`](h3-prompt-writing/references/model-contract.md), [`official-hosted-prompt-guide.md`](h3-prompt-writing/references/official-hosted-prompt-guide.md), [`omni-reasoning-research.md`](h3-prompt-writing/references/omni-reasoning-research.md) | [`lint_h3_prompt.py`](h3-prompt-writing/scripts/lint_h3_prompt.py), [`validate_coverage.py`](h3-prompt-writing/scripts/validate_coverage.py) |
-| **[`kling-4-prompting`](kling-4-prompting/SKILL.md)** | **Kling 4.0 & Flash** — Text-to-video, image animation (`I2V`), start/end keyframes, Omni reference binding, and render diagnosis | [`capabilities.md`](kling-4-prompting/references/capabilities.md), [`prompt-patterns.md`](kling-4-prompting/references/prompt-patterns.md), [`kling-architecture-research.md`](kling-4-prompting/references/kling-architecture-research.md) | Built-in verification gate in [`SKILL.md`](kling-4-prompting/SKILL.md) |
+| **[`kling-4-prompting`](kling-4-prompting/SKILL.md)** | **Kling 4.0 & Flash** — Text-to-video, image animation (`I2V`), multi-keyframes (up to 10), caption-dialect multi-shot narratives, Omni reference binding, and render diagnosis | [`capabilities.md`](kling-4-prompting/references/capabilities.md), [`prompt-patterns.md`](kling-4-prompting/references/prompt-patterns.md), [`kling-architecture-research.md`](kling-4-prompting/references/kling-architecture-research.md) | Built-in verification gate in [`SKILL.md`](kling-4-prompting/SKILL.md) |
+| **[`kling-image-4-prompting`](kling-image-4-prompting/SKILL.md)** | **Kling Image 4.0** — Native 2K/4K/8K stills, 2,000-char typography & 76-font library, HEX color locking, Element Library casting, 10-frame Series Mode storyboards (bridging to Kling 4.0 Video), and Long-Form Product Detail Pages / Web Design | [`capabilities.md`](kling-image-4-prompting/references/capabilities.md), [`prompt-patterns.md`](kling-image-4-prompting/references/prompt-patterns.md), [`architecture-research.md`](kling-image-4-prompting/references/architecture-research.md) | Built-in verification gate in [`SKILL.md`](kling-image-4-prompting/SKILL.md) |
 
 ### Music & Songcraft Skills
 
@@ -136,8 +137,11 @@ In addition to bilingual material limits (`@Image 1` / `@图片1`), reference ro
   - Enforces a 5-stage causal spine (**Reference Mapping → Anchor Scene → Causal Motion Chain → Camera Trajectory → Synchronized Soundscape**) and a "state every inference" rule drawn from an independent 517-instance physical-reasoning benchmark of H3 (41.97% overall success on implicit prompts; [`omni-reasoning-research.md`](h3-prompt-writing/references/omni-reasoning-research.md)).
   - Separates first/last-frame interpolation bridges from delta-only video edits (`Keep ... unchanged; change only ...`).
 - **Kling 4.0 & Flash ([`kling-4-prompting`](kling-4-prompting/SKILL.md)):**
-  - Selects deterministically between Text-to-Video, Image-to-Video (`I2V`), Start/End Keyframes, and Omni Multi-Reference workflows ([`kling-architecture-research.md`](kling-4-prompting/references/kling-architecture-research.md)).
-  - Reduces "talking statue" failure modes in `I2V` by omitting redundant static portrait descriptions and specifying concrete physical weight transfers and micro-motions.
+  - Grounded in Kuaishou's `arXiv:2611.04916` multimodal-understanding stack: enforces Kling's declarative caption dialect, 3-part RGC reference contract (Scoped Binding, Authority Consistency, Residual Sufficiency), monotonic shot/audio timestamping, and pre-flight Spatial + Interaction Graph audits ([`kling-architecture-research.md`](kling-4-prompting/references/kling-architecture-research.md)).
+  - Routes cleanly across T2V, I2V, up to 10 Multi-Keyframes, Omni Reference (up to 15 assets), creative recreation, and targeted video edits while accounting for RL stillness bias and built-in PE ceiling trade-offs.
+- **Kling Image 4.0 ([`kling-image-4-prompting`](kling-image-4-prompting/SKILL.md)):**
+  - Built from the live-audited `2026-11-17` release note and workspace UI plus Kuaishou's `arXiv:2611.04916`, `KwaiMind` (`arXiv:2609.26375`), and `TextPecker` (`arXiv:2602.20903`) research ([`architecture-research.md`](kling-image-4-prompting/references/architecture-research.md)).
+  - Covers native 2K/4K/8K stills, literal HEX color blocking & surgical recoloring, percentage frame occupancy, Element Library character casting, 2,000-character typography with target-language locks, 10-frame Series Mode storyboards wired 1:1 into Kling 4.0 Video Multi-Keyframes, and Long-Form `Product Detail Page` / `Web Design` layer-editing layouts.
 
 </details>
 
@@ -257,6 +261,7 @@ skills/
 ├── seedance-25/               # Seedance 2.5 video directing & linter
 ├── h3-prompt-writing/         # MiniMax H3 audiovisual directing & linter
 ├── kling-4-prompting/         # Kling 4.0 & Flash video directing
+├── kling-image-4-prompting/   # Kling Image 4.0 stills, typography & 10-frame series
 ├── minimax-music-30/          # MiniMax Music 3.0 + 1,000 templates & linter
 └── suno-song-builder/         # Suno v6 songwriting, controls, & Studio workflow
 ```

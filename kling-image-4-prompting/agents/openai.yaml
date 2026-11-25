@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kling Image 4 Prompting"
+  short_description: "Direct Kling Image 4.0 stills, typography, and 10-frame series"
+  default_prompt: "Use $kling-image-4-prompting to turn my brief and reference images into a ready-to-paste Kling Image 4.0 prompt with the right mode and settings."
