@@ -1,6 +1,6 @@
 ---
 name: kling-image-4-prompting
-description: Write, optimize, audit, and repair Kling Image 4.0 prompts using live-verified platform limits, unified autoregressive layout rules, HEX/RGB color locking, percentage frame occupancy, character casting sheets, typography & font-library controls (up to 2,000 chars), Series Mode storyboards (up to 10 consistent frames bridging into Kling 4.0 Video keyframes), Long-Form Product Detail Pages & Web Design (with layer editing), and non-destructive sketch/white-clay/green-screen/optical transformations. Invoke whenever the user requests a Kling Image 4 or Kling Image 4.0 prompt, image edit, storyboard set, poster/typography layout, product page, web prototype, or Element Library character design.
+description: "Write, optimize, audit, and repair Kling Image 4.0 prompts: HEX/RGB locking, typography layouts, Series Mode storyboards, casting sheets, product/web layouts, and non-destructive edits. Trigger terms: Kling Image 4, Kling Image 4.0, Kling image prompt."
 ---
 
 # Kling Image 4 Prompting

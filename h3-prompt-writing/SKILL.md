@@ -1,6 +1,6 @@
 ---
 name: h3-prompt-writing
-description: Plan, inspect, write, repair, and validate surface-aware MiniMax H3 (Hailuo 3.0) audiovisual prompts across T2VA, I2VA, FL2VA, L2VA, and Ref2VA. Invoke whenever the user asks for a MiniMax H3 or Hailuo 3 prompt, Context-IR structured prompt, hosted @Image/@Video/@Audio prompt, open-weight SGLang/vLLM/Diffusers H3 workflow, native ComfyUI MiniMaxH3 prompt, first/last-frame bridge, multi-reference video/audio conditioning, dense motion design, kinetic typography, game/pet UI states, or targeted H3 video editing and continuation.
+description: "Plan, write, repair, and validate surface-aware MiniMax H3 (Hailuo 3.0) audiovisual prompts (T2VA, I2VA, FL2VA, L2VA, Ref2VA) for hosted API, SGLang/vLLM/Diffusers, or ComfyUI. Trigger terms: MiniMax H3, Hailuo 3, H3 video prompt, Context-IR."
 ---
 
 # H3 Prompt Writing

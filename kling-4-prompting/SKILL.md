@@ -1,6 +1,6 @@
 ---
 name: kling-4-prompting
-description: Write, optimize, audit, and repair Kling 4.0 and Kling 4.0 Flash video prompts using model-specific limits, Kuaishou's caption dialect, RGC reference ownership (scoped binding, authority consistency, residual sufficiency), spatial/interaction graph verification, and DiT/Omni conditioning rules. Invoke whenever the user requests a Kling 4 or Kling 4.0 Flash prompt for text-to-video, image animation, First & Last Frames, multi-keyframes (up to 10), multi-shot timestamped narratives, Omni Reference (up to 15 combined assets), white-model/depth/camera transfer, creative ad recreation, synchronized stereo dialogue, visible scene lettering/UI, targeted video editing, or multi-clip continuation plans.
+description: "Write, optimize, audit, and repair Kling 4.0 and Kling 4.0 Flash video prompts: T2V, I2V, First/Last Frames, multi-keyframes, Omni Reference, multi-shot narratives, stereo dialogue, and video edits. Trigger terms: Kling 4, Kling 4.0, Kling video prompt."
 ---
 
 # Kling 4 Prompting

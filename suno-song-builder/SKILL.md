@@ -1,6 +1,6 @@
 ---
 name: suno-song-builder
-description: Create original song concepts, prosody- and phonetics-checked lyrics, parody/lyric adaptations, instrumental film/game scores, 6-stage studio signal-chain Style strings (with 83 sonic archetypes across 68–174 BPM), paste-ready Suno v6 prompt packages (Title, Style, Lyrics, Exclude, v6/v6-wild/v6-mini Settings, Max Mode, Variety), natural-language edit commands, and A/B iteration plans from a user brief or reference audio/video. Invoke whenever the user asks to make a song, write or improve a Suno prompt, pick a sonic archetype, develop lyrics or hooks, write a parody or song adaptation, score a film or short video, translate a reference track's appeal into an original song without copying it, diagnose generic or synthetic-sounding Suno output, or operate Suno directly when authorized. Trigger terms: suno, suno v6, suno prompt, suno style prompt, make a song, write a song, writing a song, song lyrics, music prompt, parody song, adapting a song, AI music generation, film score, instrumental cue.
+description: "Create original songs, phonetics-checked lyrics, parodies, film/game scores, 6-stage Studio Signal Chain Style prompts (83 archetypes), and paste-ready Suno v6 packages. Trigger terms: suno, suno v6, suno prompt, make a song, write a song, lyrics, parody."
 ---
 
 # Suno Song Builder

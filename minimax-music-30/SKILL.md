@@ -1,6 +1,6 @@
 ---
 name: minimax-music-30
-description: Create, optimize, audit, and serialize production-ready MiniMax Music 3.0 songs, three-part Structured Captions, section-tagged lyrics, and runtime payloads. Invoke whenever the user requests a MiniMax Music 3.0 prompt, song package, structured music caption (Global Metadata / Vocal Details / Arrangement), section-tagged lyrics, instrumental cue, hosted MiniMax /v1/music_generation API payload, open-weight SGLang-Omni or Diffusers Music 3.0 call, native ComfyUI Music 3.0 workflow, template-library routing, or Music 3.0 render repair.
+description: "Create, optimize, audit, and serialize MiniMax Music 3.0 songs, 3-part Structured Captions, section-tagged lyrics, instrumental cues, and API/ComfyUI/Diffusers payloads. Trigger terms: MiniMax Music 3.0, Music 3.0, Hailuo music, structured music caption."
 ---
 
 # MiniMax Music 3.0
