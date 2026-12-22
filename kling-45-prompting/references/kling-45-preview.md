@@ -51,7 +51,8 @@ Because `kling-video-v4_5_preview` in `image_to_video` accepts `first_image` (re
 When animating distinctive Midjourney `--sref` or stylized 2D illustrations (flat matte 90s cel, chunky storybook ink, loose painterly fisheye gouache, pencil-and-watercolor sketchbooks), Kling 4.5 Preview will aggressively normalize the footage into generic broadcast TV anime unless you lock the physical medium:
 
 ### Banned Style-Drift Triggers
-- **Do not write** `"anime"`, `"2D sakuga anime"`, `"cel-shaded"`, `"anime impact frames"`, or `"clean anime"` on stylized indie/`--sref` stills—combined with recognizable character archetypes, these act as magnets back to generic TV anime.
+- **Do not write** `"anime"`, `"2D sakuga anime"`, `"cel-shaded"`, `"anime impact frames"`, `"clean anime"`, **`"wuxia"`, `"xianxia"`, or `"donghua"`** on stylized indie/`--sref` stills—combined with recognizable sword/martial archetypes (e.g., `"horned dark-armored warlord"`), these act as style magnets straight into generic Japanese TV anime or crisp black-outlined Chinese donghua (verified live Dec 22, 2026 on a 45s fisheye painterly sheet).
+- **Never write `"outlines"` / `"ink-wash outlines"` on lineless painterly stills**: inspect the source pixels first—if the still is soft, hazy, backlit, lineless oil/gouache brushwork with prism/RGB bloom, naming `"ink outlines"` forces Kling to draw hard black donghua/anime outlines over the painting. Explicitly lock `lineless hazy backlit painterly brushwork, soft blurred edges, zero black outlines, zero crisp linework`.
 - **Do not introduce unreferenced atmospheric lighting** (`"rain"`, `"rising steam"`, `"neon bokeh"`, `"bright glowing haze/vortex"`) that wasn't in the still—those pull Kling into soft airbrushed gradients and glossy volumetric bloom that wipe out flat matte shadows and rough ink lines.
 
 ### 4-Axis Physical Style-Lock Template (Place in Sentences 1–2)
