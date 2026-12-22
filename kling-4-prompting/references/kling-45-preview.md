@@ -1,6 +1,6 @@
 # Kling 4.5 Preview: Capabilities, Multi-Image Reference & Style-Lock Playbook
 
-Verified live via Kling MCP (`who_am_i`, `skill_catalog`, and live generation/inspection runs) on **2026-12-19 – 2026-12-21**.
+Verified live via Kling MCP (`who_am_i`, `skill_catalog`, and live generation/inspection runs) on **2026-12-19 – 2026-12-22**.
 
 ## 1. Live Specification Table (`kling-video-v4_5_preview`)
 
@@ -8,10 +8,10 @@ Verified live via Kling MCP (`who_am_i`, `skill_catalog`, and live generation/in
 | --- | --- | --- |
 | **Model ID** | `kling-video-v4_5_preview` (`image_to_video` / `text_to_video`) | Check `who_am_i` for current tier defaults. Not listed under `omni_ref_video` as of Dec 2026 (use `kling-video-v4_0` for reference videos, voice audio, or Kling Elements). |
 | **Duration** | `3`–`45` seconds (1-second steps; MCP default `30`) | **Always pass `duration` explicitly** to avoid unexpected 30s billing. Use `15`–`20s` for wall-to-wall action/creative freedom; use variable shot lengths (not rigid 15×3s) when scripting `30`–`45s`. |
-| **Resolution & Draft Upgrade** | `480p` (draft preview) or `1080p` | Iterate in `480p` draft first (~2 credits/s). Approved drafts (`canUpscaleFinal: true`) upgrade 1-click to `1080p` via `draft_to_final_video` using `workRef` within **14 days**. |
-| **Aspect Ratio** | `auto`, `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` | Pass explicitly. For MCP Reference Sheets, canvas aspect ratio must equal output `aspect_ratio` (and stay within `0.4`–`2.5`). |
-| **Prompt Cap** | Up to `16,000` tokens | Ceiling, not a target—concise 120–160 word creative-freedom prompts often outperform over-scripted shot lists. |
-| **Audio** | Native stereo audio controlled in-prompt | No separate audio toggle parameter. Always state allowed raw foley + `no music, no dialogue` (or quote exact spoken lines with language/delivery) to prevent stock EDM or unrequested Mandarin speech. |
+| **Resolution, Batch & Draft Upgrade** | `480p` (draft preview) or `1080p`; `imageCount` `1`–`4` (VIP) | Iterate in `480p` draft first (~2 credits/s). For wild camera/RNG tests, audition `imageCount=2` at `480p`, then 1-click upgrade only the winning `workRef` (`canUpscaleFinal: true`) to `1080p` via `draft_to_final_video` within **14 days**. |
+| **Inputs & Aspect Ratio** | `first_image` (required on I2V, `shortEdgePx >= 300`, ratio `0.4`–`2.5`) + optional `tail_image` (`shortEdgePx >= 300`, requires `first_image`); ratios `auto`, `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` | Pass `aspect_ratio` explicitly. For MCP Reference Sheets, canvas aspect ratio must equal output `aspect_ratio`. An explicit empty `prompt` (`""`) is accepted on I2V when supplying `first_image`. |
+| **Prompt Cap** | Up to `16,000` tokens | Ceiling, not a target—concise 120–160 word creative-freedom prompts often outperform over-scripted shot lists on 15–20s action; keep full 30–45s scripts single-language with explicit scene exits. |
+| **Audio** | Native stereo audio controlled in-prompt (no audio-off toggle) | Always state allowed raw foley + `no music, no dialogue` (or quote exact spoken lines with language/delivery) to prevent stock EDM or unrequested Mandarin speech. For strict silence, still generate on 4.5 Preview and strip losslessly via `ffmpeg -c:v copy -an` rather than downgrading models. |
 
 ---
 
@@ -22,10 +22,14 @@ Verified live via Kling MCP (`who_am_i`, `skill_catalog`, and live generation/in
 - Bind each image explicitly using Workspace `@character1` / `@character2` chips, stating **what to keep** (silhouette, mask/horns/hair/outfit/proportions) and **what to ignore** (`ignore both static poses and backgrounds`).
 
 ### B. Kling MCP (`kling-45-preview-multi-image-ref-video`)
-Because `kling-video-v4_5_preview` in `image_to_video` accepts `first_image` (required) and optional `tail_image`, Kling's official MCP skill (`skill_catalog(id="kling-45-preview-multi-image-ref-video")`) uses a 4-step pipeline:
-1. **Stitch a watermark-free Reference Sheet (`first_image`)**:
+Because `kling-video-v4_5_preview` in `image_to_video` accepts `first_image` (required) and optional `tail_image`, Kling's official MCP skill (`skill_catalog(id="kling-45-preview-multi-image-ref-video")`) uses a 4-step pipeline—plus four high-leverage Reference Sheet mechanics:
+1. **Stitch a watermark-free, area-weighted Reference Sheet (`first_image`)**:
    - Combine 2–9 images onto a clean black RGB canvas matching the target output `aspect_ratio` (e.g., `1080×1920` for `9:16`, `1920×1080` for `16:9`), `≤4096×4096`, `≤30MB`, short side `≥300px`, each sub-image short side `≥256px`.
    - **Never draw labels, letters, numbers, or borders** onto the sheet—they leak into generated frames.
+   - **Pixel area = attention weight**: Give hero characters/scenes higher canvas area weight (`8–10`) and secondary props lower weight (`2–5`). If a face drifts mid-clip, add a dedicated **close-up face panel** or increase that character's pixel area rather than piling on text.
+   - **Scale past 9 images with hierarchical sub-boards**: 9 is not a hard model ceiling. As long as the sheet stays `≤4096×4096`, `≤30MB`, and every sub-image short side stays `≥256px`, stitch thematic group boards first (e.g., Character board on left, World/Prop board on right) and reference panels hierarchically (`"top-left panel of the left section"`).
+   - **Combine Reference Sheet + Real `tail_image`**: You can pass a throwaway Reference Sheet in `first_image` (with the hard-cut prefix) together with an independent real ending still in `tail_image`.
+   - **Sheet-leak forensics**: If unwanted passersby, accessories, or borders repeatedly leak into outputs, inspect and crop/clean the offending sub-panel on the sheet instead of adding negative text.
 2. **Prepend the official Reference Sheet prefix + Dual-Locked `Panel Map`**:
    ```text
    REFERENCE SHEET. The first frame is not part of the film: it is a reference sheet. The sheet is silent and is not shown: the film begins on the very next frame with a hard cut to shot 1, full frame, and never shows the sheet or its panels again. The panels are design reference only. People, creatures, and places look exactly like their panels. Poses, framing and action come only from the text. All timings count from the cut.
@@ -56,9 +60,25 @@ When animating distinctive Midjourney `--sref` or stylized 2D illustrations (fla
 
 ---
 
-## 4. Creative Freedom vs. Pacing Guardrails
+## 4. Creative Freedom, Pacing & One-Take Craft (4.5 Preview Specific)
 
 - **Sweet spot for wild camera & zero dead air (`15–20s`):** Write **one concise style-lock paragraph + one open creative-freedom action paragraph (~120–160 words)**. List desired camera language (*360-degree barrel rolls, violent whip-pans, gravity-flipping spins, swooping aerial orbits, low grass-level tracking*) without micromanaging sub-second limb mechanics or duplicating `STORY:`/`CAMERA:`/`VFX:` summary blocks.
-- **Start Frame continuity:** On First-Frame I2V, **start directly from Frame 0** and animate *out* of its composition—never demand a conflicting camera angle at `0–3s` (which causes an awkward 2s freeze then snap-cut).
-- **Avoid stall verbs in Start+End Frame mode:** On 30–45s Start+End clips, phrases like `"calm and composed"` or `"charges an energy sphere"` produce 6s frozen stares and 17s slow-motion padding; use immediate motion (`"snaps"`, `"instantly blasts straight into..."`) and shorter durations (`15–20s`) or explicit variable-length timed beats with a `4.5–5s` ending hold.
-- **Copyright-safe canon moves & audio lock:** Never write copyrighted character, franchise, or attack names—describe visual silhouettes and exact physical move mechanics. Avoid vague `"whispers a spell"` without a wordless/language constraint (Kling 4.5 may synthesize unrequested Mandarin speech). Explicitly anchor raw diegetic foley and end with `no music, no dialogue` unless quoting an exact desired line.
+- **The `≤2s` entry + `65%` turn rule (`15–45s`):** Compress opening setup to `≤2s`, hit the main twist, scene bridge, or camera turn by **~65%** of the clip duration, and explicitly reserve the final `2–4s` for the payoff or closing orbit to a front-side close-up (prevents clipped endings or getting stuck behind the character's back).
+- **Audio-triggered reactions on `30–45s` takes:** Chain long beats with audible cues or micro-actions (*"distant chime sounds -> shifts ticket from left hand to right -> glances over shoulder"*) rather than bare event lists; joint audio-video generation produces far more natural timing.
+- **Explicit exits before scene swaps (`30–45s`):** Script a character exit, translucent foreground wipe, or camera clear before changing locations so previous background elements do not randomly pop back into later beats.
+- **Last-good-frame bridge patch:** When a `30–45s` take nails seconds `0–38` and glitches only at the ending, extract the last clean frame (plus optional edited `tail_image`) and render a short `5–8s` `first_image` + `tail_image` bridge clip instead of re-rolling 45s.
+- **One-take transitions & orbits:**
+  - **Concentric angle before shape-morphs:** Establish circular/symmetric objects in their setting, then glide to a **straight-on or top-down concentric angle before morphing** (oblique angles or window-frame cuts break into hard cuts).
+  - **Translucent/narrow wipes only:** Use thin pillars, billowing sheer cloth, passing umbrellas, or directional petal/mist sweeps—never dark opaque wall wipes.
+  - **Explicit close `180°–360°` orbital wrap before an aerial rise:** Otherwise 4.5 Preview collapses "orbit and rise" into a flat pull-back.
+- **Start Frame vs. T2V rule:** On First-Frame I2V, **start directly from Frame 0** and animate *out* of its composition—never demand a conflicting camera angle at `0–3s` (causes a 2s freeze then snap-cut). Conversely, **never pad wild text-only T2V** (360° orbits, transformations, one-takes) with an invented static first frame—it freezes opening camera impulse and bakes end-states into Frame 1.
+
+---
+
+## 5. 4.5 Preview Prompt, Caption & Audio Traps
+
+- **Avoid flattening / stall verbs:** Never write `"calm"`, `"composed"`, `"never shout"`, or `"charges an energy sphere"` when energy is wanted—they trigger multi-second frozen stares and slow-motion padding. Use immediate verbs (`"snaps"`, `"instantly blasts straight into..."`) or `"real-time speed, natural brisk pace, no slow motion"`.
+- **No `#HEX` codes & single-language only:** Never put `#HEX` color strings in 4.5 Preview video prompts (they degrade color fidelity or leak as garbled text), and keep the entire prompt in one language (never mix English prose with Chinese tags/suffixes).
+- **Avoid `hard cut to black`:** Unless you want a title card, 4.5 Preview often treats `hard cut to black` as a cue to invent fake end-credits or text.
+- **Suppress surprise subtitles explicitly:** Append `no burned-in subtitles, clean frame` whenever captions are unrequested (and keep surfaces explicitly clean/unbranded instead of prompting `"gold-foil embossed patterns"` or dense printed signs, which hallucinate gibberish letters).
+- **Copyright-safe canon moves & speech lock:** Never write copyrighted character, franchise, studio/director, or attack names—translate them into visual silhouettes, optical/medium craft, and exact physical move mechanics. Avoid vague `"whispers a spell"` without a wordless/language constraint (4.5 Preview may synthesize unrequested Mandarin speech). Anchor raw diegetic foley and end with `no music, no dialogue` unless quoting an exact desired line.
