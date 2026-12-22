@@ -1,13 +1,13 @@
 ---
-name: kling-4-prompting
-description: "Write, optimize, audit, and repair Kling 4.0, Kling 4.0 Flash, and Kling 4.5 Preview video prompts: T2V, I2V, First/Last Frames, multi-keyframes, Omni Reference, Multi-image Reference beta / MCP Reference Sheet workflows, 3-45s narratives, zero-anime art-style locking for stylized/sref illustrations, stereo dialogue, and video edits. Trigger terms: Kling 4, Kling 4.0, Kling 4.5, Kling 4.5 Preview, Kling video prompt."
+name: kling-45-prompting
+description: "Write, audit, and repair Kling 4.5 Preview, 4.0, and Flash video prompts: T2V, I2V, Multi-image Reference / Reference Sheets, keyframes, 3-45s narratives, style locks, and audio. Trigger terms: Kling 4.5, Kling 4.5 Preview, Kling 4.0, Kling video prompt."
 ---
 
-# Kling 4 & 4.5 Prompting
+# Kling 4.5 Prompting
 
-Turn a user brief and supplied reference assets into a concise, paste-ready Kling 4.0, Kling 4.0 Flash, or Kling 4.5 Preview prompt written in Kling's native caption dialect, with separately stated generation settings. Enforce scoped reference ownership, authority consistency, physical causality, 6-DoF camera separation, spatial/interaction consistency, art-style locking for stylized stills, and hard model budget checks before delivery.
+Turn a user brief and supplied reference assets into a concise, paste-ready Kling 4.5 Preview, Kling 4.0, or Kling 4.0 Flash prompt written in Kling's native caption dialect, with separately stated generation settings. Enforce scoped reference ownership, authority consistency, physical causality, 6-DoF camera separation, spatial/interaction consistency, art-style locking for stylized stills, and hard model budget checks before delivery.
 
-Read [`references/capabilities.md`](references/capabilities.md) for audited Kling 4.0 vs. Flash specifications (Sep 28, 2026 primary release note + Nov 24, 2026 rollout check), [`references/kling-45-preview.md`](references/kling-45-preview.md) for verified Kling 4.5 Preview live capabilities, multi-image Reference Sheet setup, and the zero-`"anime"` style-lock playbook (Dec 2026), and [`references/kling-architecture-research.md`](references/kling-architecture-research.md) for Kuaishou research (`arXiv:2611.04916`, `arXiv:2512.16776`, `arXiv:2603.03160`, `arXiv:2512.13313`, `arXiv:2506.19774`, `arXiv:2501.13918`, `arXiv:2503.19907`, `arXiv:2501.04698`, `arXiv:2503.11647`) and derived failure mitigations.
+Read [`references/capabilities.md`](references/capabilities.md) for audited Kling 4.0 vs. Flash specifications (Sep 28, 2026 primary release note + Nov 24, 2026 rollout check), [`references/kling-45-preview.md`](references/kling-45-preview.md) for verified Kling 4.5 Preview live capabilities, multi-image Reference Sheet setup, the zero-`"anime"` style-lock playbook, 45s one-take craft, and top-ranked 4.5 Preview Hottest-chart patterns (Dec 2026), and [`references/kling-architecture-research.md`](references/kling-architecture-research.md) for Kuaishou research (`arXiv:2611.04916`, `arXiv:2512.16776`, `arXiv:2603.03160`, `arXiv:2512.13313`, `arXiv:2506.19774`, `arXiv:2501.13918`, `arXiv:2503.19907`, `arXiv:2501.04698`, `arXiv:2503.11647`) and derived failure mitigations.
 
 ## 1. Model & Operation Decision Tree
 
@@ -66,6 +66,7 @@ Compile prompts in this deterministic 7-part sequence aligned to Kling's trainin
 - **Lock Stylized / Custom `--sref` Media Without Triggering Generic Anime (Kling 4.5 Verified)**: When animating stylized 2D illustrations, watercolor/sketchbook art, painterly gouache, fisheye concept art, or flat retro cel stills, **ban style-magnet words** (`anime`, `sakuga`, `cel-shaded`, `TV-anime`) and **avoid introducing unreferenced lighting** (`rain`, `steam`, `neon bokeh`, `bright glowing haze`) that snap Kling 4.5 back into glossy modern TV anime. Front-load the exact **physical drawing and optical mechanics** in sentence 1–2 (line weight/roughness, flat matte vs. watercolor wash fills, hard diagonal shadow cutouts, lens curvature/vignette/RGB chromatic aberration, paper/film grain, strict chibi/character proportions), draw VFX in that same physical medium (hand-inked objects, flat ink slashes, pencil impact frames), and add targeted exclusions (`zero clean TV-anime linework, zero soft airbrushing, zero glossy 3D`).
 - **Balance Creative Freedom, `65%` Turn Runway & Dual Character Locking (Kling 4.5)**: For high-energy 15–20s action/chaos clips, prefer **one concise style-lock block + one open creative-freedom action paragraph (~120–160 words)** over rigid 3-second shot tables or duplicated `STORY:`/`CAMERA:`/`VFX:` summary blocks. Keep setup `≤2s`, hit the main twist/bridge by `~65%`, reserve `2–4s` for the closing payoff/orbit-to-front reveal, use concentric angles before shape-morphs and translucent wipes (never dark opaque wipes), and keep **dual visual-text character locks** strict. Never fight Frame 0's angle in I2V, and never pad wild text-only T2V with an invented static first frame.
 - **4.5 Preview Prompt, Caption & Speech Hygiene**: Never put `#HEX` codes, mixed languages, `hard cut to black` (unless wanting a title card), flattening verbs (`calm`, `composed`, `never shout`), or copyrighted character/franchise/studio names in prompt prose. Append `no burned-in subtitles, clean frame` when captions are unrequested. Never write vague `"whispers a spell"` when silence is wanted (4.5 Preview may generate unrequested Mandarin speech); anchor raw foley + `no music, no dialogue` (or quote exact spoken words with language/delivery), and for strict silence keep generating on 4.5 Preview and strip audio losslessly (`ffmpeg -c:v copy -an`).
+- **4.5 Preview High-Impact Action, Cadence & Lock Patterns (`references/kling-45-preview.md` §7)**: For scripted 10–45s action, race, or twist shorts, leverage native 4.5 Preview mechanics proven on top-ranked renders: standalone `0.4–0.5s` monochrome impact frames paired with color contact close-ups; explicit contact hang-time holds (*torso folds around the blow for a beat before launching*); traditional 2D cadence vocabulary (`animated on 1s` / `on twos and threes`, line boil, return on-model after peak smears); explicit `GEOGRAPHY LOCK`, exclusive trait ownership (preventing fighter/power bleed), and targeted `AVOID:` blocks; `0.0s` mid-fight openings (`no approach`); spoiler-holdback fences for twist endings; dramatic silence drops right before peak impacts; and desaturated base palettes with only 1–2 saturated power/character accents.
 - **Dialogue & Two-Channel Stereo Audio (`§3.1`, `§4.4`)**:
   - Name the speaker, whether they are `on camera` or `off screen` (supporting J/L-cut audio bridges across cuts), language/accent, exact quoted words, and turn intervals (~2–3 words/s conversational estimate). Keep non-speaking listeners' mouths closed.
   - Place sound sources in screen-relative stereo space (`rolls from screen right to screen left`) and tie sounds to visible actions. Do not invent numerical pan values or stem exports.
@@ -89,11 +90,11 @@ Lead directly with the copy-ready prompt block, followed by compact settings and
 ````text
 Prompt:
 ```text
-[paste-ready Kling 4 prompt only]
+[paste-ready Kling 4.5 / 4 prompt only]
 ```
 
 Settings & Reference Map:
-- Model & Operation: [Full Kling 4.0 | Kling 4.0 Flash] — [Operation]
+- Model & Operation: [Kling 4.5 Preview | Full Kling 4.0 | Kling 4.0 Flash] — [Operation]
 - Duration / Aspect Ratio / Resolution: ...
 - Reference Bindings: [asset -> scoped role, inherited traits, named exclusions]
 - Availability / Limit Note: [only if HDR, native extension, or Flash parity applies]
@@ -110,7 +111,7 @@ Settings & Reference Map:
 ## 6. Resource Index
 
 - [`references/capabilities.md`](references/capabilities.md): Audited Kling 4.0 vs. Flash specifications, Nov 2026 rollout addendum, reference accounting rules, language coverage, and availability boundaries.
-- [`references/kling-45-preview.md`](references/kling-45-preview.md): Verified Kling 4.5 Preview live specs (3–45s, 480p Draft → 1080p `draft_to_final_video`, 16k tokens), Workspace vs. MCP Multi-image Reference Sheet workflow (`kling-45-preview-multi-image-ref-video`), opening-frame inspection & `ffmpeg` trimming, and the zero-`"anime"` art-style lock + creative-freedom playbook.
+- [`references/kling-45-preview.md`](references/kling-45-preview.md): Verified Kling 4.5 Preview live specs (3–45s, 480p Draft → 1080p `draft_to_final_video`, 16k tokens), Workspace vs. MCP Multi-image Reference Sheet workflow (`kling-45-preview-multi-image-ref-video`), opening-frame inspection & `ffmpeg` trimming, the zero-`"anime"` art-style lock + creative-freedom playbook, 45s one-take micro-object craft, and distilled patterns from top-ranked 4.5 Preview Hottest-chart prompts.
 - [`references/kling-architecture-research.md`](references/kling-architecture-research.md): Kuaishou research (`arXiv:2611.04916` Behind Video Generation, `Kling-Omni`, `Kling-MotionControl`, `KlingAvatar 2.0`, `Kling-Foley`, `VideoReward/Flow-DPO`, `GRAN-TED`, `Semantic Routing`, `FullDiT`, `ConceptMaster`, `ReCamMaster`, `SynCamMaster`) plus evaluation and physics/camera/negation evidence (`MultiRef-Compass`, `KeyFrame-Compass`, `AVE-Compass`, `Physics-IQ`, `VideoPhy`/`VideoPhy-2`, `CameraCtrl`, `NegBench`, `VBench-2.0`), separating paper findings from derived prompt heuristics.
 - [`references/prompt-patterns.md`](references/prompt-patterns.md): Production-ready prompt patterns across T2V, multi-shot timestamped narratives with audio bridges, I2V, First & Last Frames, Multi-keyframes, Omni Reference (single- and multi-speaker RGC), white-model/depth transfer, creative recreation, stereo dialogue, UI, editing, and continuation.
 - [`references/review-and-repair.md`](references/review-and-repair.md): Pre-generation spatial/interaction graph audit, render inspection protocol (VBench-2.0 + Kuaishou DRM taxonomy), and failure-to-repair diagnostic table.

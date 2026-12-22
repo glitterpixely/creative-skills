@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kling 4.5 Prompting"
+  short_description: "Direct Kling 4.5 Preview, 4.0, and Flash video prompts precisely"
+  default_prompt: "Use $kling-45-prompting to turn my idea and references into a ready-to-paste Kling 4.5 prompt with the right model settings."
