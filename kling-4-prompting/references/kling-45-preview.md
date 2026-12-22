@@ -38,9 +38,11 @@ Because `kling-video-v4_5_preview` in `image_to_video` accepts `first_image` (re
    ```
    - **Dual visual-text locking is mandatory** even in creative-freedom prompts: omitting key silhouette details (e.g., mask, horns, hair, `"no hat"`) lets weapon/genre words (e.g., `"black katana"`) mutate the character into a generic trope (e.g., straw-hat ronin).
 3. **Submit with tracking**: Pass top-level `workflowSource: "kling-45-preview-multi-image-ref-video"` (not inside `arguments[]`) and reuse one RFC 4122 UUIDv7 `taskTraceId` across `file_upload` → `image_to_video` → `query_tasks`.
-4. **Mandatory opening-frame inspection & `ffmpeg` trim**:
-   - Kling 4.5 Preview frequently lingers on or zooms out of the Reference Sheet for **2–24 opening frames** (`0.08s`–`1.0s` at 24 fps). Never hardcode a fixed trim.
-   - Extract the first 12–30 frames (`trim=start_frame=0:end_frame=30`), visually verify the exact first 100% clean full-frame index `X`, trim with frame-accurate `ffmpeg` (`select='gte(n,X)',setpts=PTS-STARTPTS` + `atrim=start=<X/fps>,asetpts=PTS-STARTPTS`), and visually verify Frame 1 of the trimmed file before delivery.
+4. **Mandatory opening-frame inspection & `ffmpeg` trim (8-Run Live Findings, Dec 2026)**:
+   - Opening Reference Sheet hold is stochastic (`0`–`26` frames at 24 fps) across both MCP Reference Sheets and Workspace Multi-image Reference beta (same Frame-0 sheet backend). Never hardcode a fixed trim.
+   - **Controlled A/B results (8 runs):** **1-character 4-panel Color-Script sheets** (1 hero left + 3 worlds right, Beat 1 opening on the landscape) achieved **0-frame clean starts on 3 of 4 runs** (and a crisp `10`-frame / `0.42s` hard cut on the 4th). **2-character sheets** held **13–26 frames (`0.54`–`1.08s`) on 4 of 4 runs** regardless of duration (`15s`/`20s`/`45s`) or outer black canvas margins, often zooming or whip-blurring out of the sheet.
+   - **Duration sweet spot for multi-panel sheets:** Keep stylized multi-panel Reference Sheet runs to **`15–20s`** (or assemble a 45s story from `2–3` connected `15–20s` chapters). Stretching a 5-panel 2-character sheet to `45s` caused style decay into softer generic anime and dropped signature props past `~20s`, whereas `15–20s` kept style and crown/costume traits locked start-to-finish.
+   - Extract the first 24–36 frames (`trim=start_frame=0:end_frame=36`), visually verify the exact first 100% clean full-frame index `X` (if `X = 0`, deliver untrimmed), trim with frame-accurate `ffmpeg` (`select='gte(n,X)',setpts=PTS-STARTPTS` + `atrim=start=<X/fps>,asetpts=PTS-STARTPTS`), and visually verify Frame 1 of the trimmed file before delivery.
 
 ---
 
