@@ -1,0 +1,111 @@
+name: Pull updates from standalone skill repos
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      skill:
+        description: 'Skill to pull (all, or a single skill repo name)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - h3-prompt-writing
+          - kling-45-prompting
+          - kling-image-4-prompting
+          - minimax-music-30
+          - seedance-25
+          - suno-song-builder
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pull-standalone-skills
+  cancel-in-progress: false
+
+jobs:
+  pull-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout glitterpixely/skills
+        uses: actions/checkout@v4
+
+      - name: Pull skill files from standalone repositories
+        env:
+          SKILLS_PULL_TOKEN: ${{ secrets.SKILLS_PULL_TOKEN }}
+          TARGET_SKILL: ${{ inputs.skill || 'all' }}
+        run: |
+          set -euo pipefail
+
+          ALL_SKILLS=(
+            h3-prompt-writing
+            kling-45-prompting
+            kling-image-4-prompting
+            minimax-music-30
+            seedance-25
+            suno-song-builder
+          )
+
+          if [ "$TARGET_SKILL" = "all" ]; then
+            SKILLS=("${ALL_SKILLS[@]}")
+          else
+            SKILLS=("$TARGET_SKILL")
+          fi
+
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+
+          UPDATED=()
+          SOURCES=()
+          SKIPPED=0
+
+          for SKILL in "${SKILLS[@]}"; do
+            DEST="${TMP_DIR}/${SKILL}"
+            if [ -n "$SKILLS_PULL_TOKEN" ]; then
+              URL="https://x-access-token:${SKILLS_PULL_TOKEN}@github.com/glitterpixely/${SKILL}.git"
+            else
+              URL="https://github.com/glitterpixely/${SKILL}.git"
+            fi
+
+            if ! git clone --depth=1 --branch main "$URL" "$DEST" 2>/dev/null; then
+              echo "::notice::Could not clone glitterpixely/${SKILL} (likely private without SKILLS_PULL_TOKEN configured in glitterpixely/skills)."
+              SKIPPED=$((SKIPPED + 1))
+              continue
+            fi
+
+            SRC_SHA="$(git -C "$DEST" rev-parse --short HEAD)"
+            mkdir -p "./${SKILL}"
+            rsync -a --delete \
+              --exclude='.git' \
+              --exclude='.github' \
+              --exclude='README.md' \
+              --exclude='LICENSE' \
+              --exclude='.DS_Store' \
+              --exclude='__pycache__' \
+              "${DEST}/" "./${SKILL}/"
+
+            if [ -n "$(git status --porcelain -- "${SKILL}")" ]; then
+              UPDATED+=("$SKILL")
+              SOURCES+=("glitterpixely/${SKILL}@${SRC_SHA}")
+            fi
+          done
+
+          if [ "${#UPDATED[@]}" -eq 0 ]; then
+            echo "All reachable standalone skills are already in sync (skipped=${SKIPPED})."
+            exit 0
+          fi
+
+          git config user.name "glitterpixely"
+          git config user.email "241679290+glitterpixely@users.noreply.github.com"
+
+          git add -- "${UPDATED[@]}"
+          JOINED_SKILLS="$(IFS=', '; echo "${UPDATED[*]}")"
+          JOINED_SOURCES="$(printf '%s\n' "${SOURCES[@]}")"
+
+          git commit -m "sync(skills): pull updates from ${JOINED_SKILLS}" \
+            -m "Pulled from standalone repositories:" \
+            -m "${JOINED_SOURCES}"
+          git push origin main
