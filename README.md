@@ -9,7 +9,7 @@
 *Video direction · Multimodal reference workflows · Original songwriting · Deterministic prompt validation*
 
 <p>
-  <a href="#choose-a-skill"><img src=".github/assets/badge-video.svg" alt="3 Video Studios" height="26" /></a>
+  <a href="#choose-a-skill"><img src=".github/assets/badge-video.svg" alt="4 Visual Studios" height="26" /></a>
   <a href="#choose-a-skill"><img src=".github/assets/badge-music.svg" alt="2 Music Studios" height="26" /></a>
   <a href="#validation"><img src=".github/assets/badge-validators.svg" alt="Python 3 Validators" height="26" /></a>
   <a href="LICENSE"><img src=".github/assets/badge-mit.svg" alt="MIT License" height="26" /></a>
@@ -18,10 +18,9 @@
 <p>
   <a href="https://www.instagram.com/glitterpixely"><img src=".github/assets/badge-instagram.svg" alt="Instagram @glitterpixely" height="26" /></a>
   <a href="https://x.com/glitterpixely"><img src=".github/assets/badge-x.svg" alt="X @glitterpixely" height="26" /></a>
-  <a href="https://www.tiktok.com/@glitterpixely"><img src=".github/assets/badge-tiktok.svg" alt="TikTok @glitterpixely" height="26" /></a>
 </p>
 
-A curated studio collection by **[glitterpixely](https://github.com/glitterpixely)** ([Instagram](https://www.instagram.com/glitterpixely) · [X](https://x.com/glitterpixely) · [TikTok](https://www.tiktok.com/@glitterpixely)), built for directing video and music models through any AI assistant.
+A curated studio collection by **[glitterpixely](https://github.com/glitterpixely)** ([Instagram](https://www.instagram.com/glitterpixely) · [X](https://x.com/glitterpixely)), built for directing video, image, and music models through any AI assistant.
 
 [**Studio Desks**](#studio-desks) · [**Choose a Skill**](#choose-a-skill) · [**Model Guides**](#model-guides--research-lineage) · [**Install**](#installation) · [**Sample Briefs**](#example-briefs) · [**Validators**](#validation) · [**Contribute**](CONTRIBUTING.md)
 
@@ -58,19 +57,15 @@ Start with the model you plan to generate in. Open its `SKILL.md` for the core r
 | --- | --- | --- | --- |
 | **[`seedance-25`](seedance-25/SKILL.md)** | **Seedance 2.5 (`dreamina-seedance-2-5-260628`)** — Multi-shot video generation (4–30s & 30–180s Long Video), up to 50 `@` references, storyboards, `8n+1` localized edits, and `.mov` extensions | [`source-boundaries.md`](seedance-25/references/source-boundaries.md), [`prompt-architecture.md`](seedance-25/references/prompt-architecture.md), [`desk-prompt-patterns.md`](seedance-25/references/desk-prompt-patterns.md), [`desk-continuity-and-coverage.md`](seedance-25/references/desk-continuity-and-coverage.md), [`research-mechanics.md`](seedance-25/references/research-mechanics.md) | [`prompt_lint.py`](seedance-25/scripts/prompt_lint.py), [`validate_coverage.py`](seedance-25/scripts/validate_coverage.py) |
 | **[`h3-prompt-writing`](h3-prompt-writing/SKILL.md)** | **MiniMax H3** — Audiovisual scene direction, first/last frame interpolation, multimodal `@` asset binding, and delta-only video edits | [`model-contract.md`](h3-prompt-writing/references/model-contract.md), [`official-hosted-prompt-guide.md`](h3-prompt-writing/references/official-hosted-prompt-guide.md), [`omni-reasoning-research.md`](h3-prompt-writing/references/omni-reasoning-research.md) | [`lint_h3_prompt.py`](h3-prompt-writing/scripts/lint_h3_prompt.py), [`validate_coverage.py`](h3-prompt-writing/scripts/validate_coverage.py) |
-| **[`kling-45-prompting`](kling-45-prompting/SKILL.md)** | **Kling 4.5 Preview, 4.0 & Flash** — 3–45s T2V/I2V, Multi-image Reference beta & MCP Reference Sheets, zero-`"anime"` style locking, multi-keyframes (up to 10), caption-dialect narratives, Omni binding, and render diagnosis | [`kling-45-preview.md`](kling-45-prompting/references/kling-45-preview.md), [`capabilities.md`](kling-45-prompting/references/capabilities.md), [`prompt-patterns.md`](kling-45-prompting/references/prompt-patterns.md), [`kling-architecture-research.md`](kling-45-prompting/references/kling-architecture-research.md) | Built-in verification gate in [`SKILL.md`](kling-45-prompting/SKILL.md) |
+| **[`kling-45-prompting`](kling-45-prompting/SKILL.md)** | **Kling 4.5 Preview, 4.0 & Flash** — 3–45s T2V/I2V, Multi-image Reference beta & MCP Reference Sheets, zero-`"anime"` style locking, multi-keyframes (up to 10), caption-dialect narratives, Omni binding, and render diagnosis | [`kling-45-preview.md`](kling-45-prompting/references/kling-45-preview.md), [`capabilities.md`](kling-45-prompting/references/capabilities.md), [`prompt-patterns.md`](kling-45-prompting/references/prompt-patterns.md), [`kling-architecture-research.md`](kling-45-prompting/references/kling-architecture-research.md) | [`lint_kling_prompt.py`](kling-45-prompting/scripts/lint_kling_prompt.py) & verification gate in [`SKILL.md`](kling-45-prompting/SKILL.md) |
 | **[`kling-image-4-prompting`](kling-image-4-prompting/SKILL.md)** | **Kling Image 4.0** — Native 2K/4K/8K stills, 2,000-char typography & 76-font library, HEX color locking, Element Library casting, 10-frame Series Mode storyboards (bridging to Kling 4.0 Video), and Long-Form Product Detail Pages / Web Design | [`capabilities.md`](kling-image-4-prompting/references/capabilities.md), [`prompt-patterns.md`](kling-image-4-prompting/references/prompt-patterns.md), [`architecture-research.md`](kling-image-4-prompting/references/architecture-research.md) | Built-in verification gate in [`SKILL.md`](kling-image-4-prompting/SKILL.md) |
 
 ### Music & Songcraft Skills
 
 | Skill | Target Model & Best Use | Key References | Automated Checks |
 | --- | --- | --- | --- |
-| **[`suno-song-builder`](suno-song-builder/SKILL.md)** | **Suno v6 (`v6`, `v6-wild`, `v6-mini`)** — Original songs, hooks, stressed-meter lyrics, film/game scores, `Max Mode` / `Variety` calibration, natural-language edits, and Suno Studio workflows | [`songcraft.md`](suno-song-builder/references/songcraft.md), [`suno-controls.md`](suno-song-builder/references/suno-controls.md), [`controllable-song-research.md`](suno-song-builder/references/controllable-song-research.md) | 7-block schema & originality gate in [`SKILL.md`](suno-song-builder/SKILL.md) |
+| **[`suno-song-builder`](suno-song-builder/SKILL.md)** | **Suno v6.1 / v6 (`v6.1`, `v6.1-wild`, `v6`, `v6-wild`, `v6-mini`)** — Original songs, hooks, stressed-meter lyrics, film/game scores, `Max Mode` / `Variety` calibration, natural-language edits, and Suno Studio 2.1 workflows | [`songcraft.md`](suno-song-builder/references/songcraft.md), [`suno-controls.md`](suno-song-builder/references/suno-controls.md), [`controllable-song-research.md`](suno-song-builder/references/controllable-song-research.md) | [`prompt_lint.py`](suno-song-builder/scripts/prompt_lint.py), [`validate_coverage.py`](suno-song-builder/scripts/validate_coverage.py) |
 | **[`minimax-music-30`](minimax-music-30/SKILL.md)** | **MiniMax Music 3.0** — 8-layer `Caption` design, section-tagged `Lyrics`, instrumental cues, and **1,000 bilingual genre templates** (`100 genres × 10 variants`) | [`genre-router.md`](minimax-music-30/references/genre-router.md), [`prompt-architecture.md`](minimax-music-30/references/prompt-architecture.md), [`music-generation-research.md`](minimax-music-30/references/music-generation-research.md) | [`lint_music_prompt.py`](minimax-music-30/scripts/lint_music_prompt.py), [`validate_coverage.py`](minimax-music-30/scripts/validate_coverage.py) |
-
-### Companion Studio Repositories
-
-3D rendering (`threejs-rendering` in [`glitterpixely/Threejs`](https://github.com/glitterpixely/Threejs)) and Blender production craft (`blender-craft` in the companion `blender-magic` repository) live in standalone repositories alongside this media prompt collection.
 
 <div align="center">
   <img src=".github/assets/divider-pastel.svg" alt="" width="100%" />
@@ -89,7 +84,7 @@ The [`seedance-25`](seedance-25/SKILL.md) skill combines first-party capability 
 - **Duration:** **30 seconds** by default (`Standard` mode, 4–30s single-pass generation). Dreamina web also exposes a **Long Video** mode (**30–180 seconds**) when explicitly requested (`--long-video` in `prompt_lint.py`). Multi-clip segmentation plans remain available for multi-call workflows above 30s.
 - **Multimodal references:** Up to **50 total assets** per request (up to 30 images, 10 videos totaling ≤30s, and 10 audio clips totaling ≤30s) bound with explicit roles (`@Image 1`, `@Video 1`, `@Audio 1`, or Dreamina CN `@图片1`, `@视频1`, `@音频1`) and `[Unused Materials]` exclusions. Order multi-subject `@Image` uploads chronologically by first on-screen appearance.
 - **Primary operations:** One operation per prompt—**Generation** (`omni_reference_task_type="reference"`), **Editing** (`4–30s` source, `omni_reference_task_type="edit"`, `@Video 1 is the sole editing master`; pre-trim to `8n + 1` frames at 24 fps for exact duration match), or **Extension** (`omni_reference_task_type="extend"`, `Extend @Video 1 forward/backward` with `.mov`). Never phrase an editing master or extension source as `"Reference @Video 1"` (`参考 <视频1>`).
-- **Cost-aware workflow:** Validate multi-shot blocking in **Draft Mode** (`draft=true, resolution="480p"`) before promoting the cached Draft ID to `1080p` 10-bit HEVC via `draft_task` (`draft=false`, valid 14 days without re-sending prompt/seed/duration; `4K` is `Seedance 2.0` only), and use **localized time-window editing (`局部重拍`)** to repair a 2–4s flaw rather than re-rolling a full 30s clip.
+- **Cost-aware workflow:** Validate multi-shot blocking in **Draft Mode** (`draft=true, resolution="480p"`) before promoting the cached Draft ID to `1080p` or native `4K` 10-bit HEVC via `draft_task` (`draft=false`, valid 14 days without re-sending prompt/seed/duration; native `4K` 10-bit added Nov 16, 2026 on ModelArk `Seedance 2.5`), and use **localized time-window editing (`局部重拍`)** to repair a 2–4s flaw rather than re-rolling a full 30s clip.
 
 ### ByteDance Seed Research Lineage & Prompting Implications
 
@@ -146,12 +141,12 @@ In addition to bilingual material limits (`@Image 1` / `@图片1`), reference ro
 </details>
 
 <details>
-<summary><strong>🎧 Suno v6 &amp; MiniMax Music 3.0 Songcraft Highlights</strong></summary>
+<summary><strong>🎧 Suno v6.1 / v6 &amp; MiniMax Music 3.0 Songcraft Highlights</strong></summary>
 <br />
 
-- **Suno v6 ([`suno-song-builder`](suno-song-builder/SKILL.md)):**
-  - Supports the **Suno v6 model family** (`v6` flagship, `v6-wild` exploration, `v6-mini` for all users), **`Max Mode`** (extra credits; Suno recommends it for songs over two minutes, close covers, and style transfer), and **`Variety` at `0`** to keep full control of style tags ([`suno-controls.md`](suno-song-builder/references/suno-controls.md)).
-  - Integrates **v6 natural-language song editing** (plain-text section, ensemble, or single-word lyric swaps) and **Suno Studio** finishing (Clip Settings, semitone+cent fine pitch, Auto-Stretch, and 12-stem export).
+- **Suno v6.1 / v6 ([`suno-song-builder`](suno-song-builder/SKILL.md)):**
+  - Supports the **Suno v6.1 / v6 model family** (`v6.1` flagship, `v6.1-wild`, `v6`, `v6-wild`, and `v6-mini` for all users), **`Max Mode`** (extra credits; Suno recommends it for songs over two minutes, close covers, and style transfer), and **`Variety` at `0`** to keep full control of style tags ([`suno-controls.md`](suno-song-builder/references/suno-controls.md)).
+  - Integrates **v6 natural-language song editing** (plain-text section, ensemble, or single-word lyric swaps) and **Suno Studio 2.1** finishing (Clip Settings, semitone+cent fine pitch, Auto-Stretch, MIDI export, and 12-stem export).
 - **MiniMax Music 3.0 ([`minimax-music-30`](minimax-music-30/SKILL.md)):**
   - Provides **1,000 bilingual production templates** across 100 genres ([`templates/`](minimax-music-30/templates)) plus an 8-layer `Caption` formula and stressed-meter `Lyrics` validator ([`lint_music_prompt.py`](minimax-music-30/scripts/lint_music_prompt.py)).
 
@@ -237,7 +232,7 @@ Keep the action readable and list any generation settings separately.
 **🍵 An original song direction (`suno-song-builder`)**
 
 ```text
-Using the suno-song-builder skill, develop an original indie-pop song for Suno v6
+Using the suno-song-builder skill, develop an original indie-pop song for Suno v6.1
 about finding your confidence again. Warm vocals, tactile percussion,
 and a chorus that feels hopeful without becoming grandiose.
 Give me a style prompt and complete lyrics in separate paste-ready blocks.
@@ -260,10 +255,10 @@ creative-skills/
 ├── README.md                  # Studio overview & quick-start guide
 ├── seedance-25/               # Seedance 2.5 video directing & linter
 ├── h3-prompt-writing/         # MiniMax H3 audiovisual directing & linter
-├── kling-45-prompting/        # Kling 4.5 Preview, 4.0 & Flash video directing
+├── kling-45-prompting/        # Kling 4.5 Preview, 4.0 & Flash video directing & linter
 ├── kling-image-4-prompting/   # Kling Image 4.0 stills, typography & 10-frame series
 ├── minimax-music-30/          # MiniMax Music 3.0 + 1,000 templates & linter
-└── suno-song-builder/         # Suno v6 songwriting, controls, & Studio workflow
+└── suno-song-builder/         # Suno v6.1 / v6 songwriting, controls, Studio 2.1 & linter
 ```
 
 Inside each skill:
@@ -278,18 +273,22 @@ Inside each skill:
 
 ## Validation
 
-The Seedance, H3, and MiniMax Music skills include standalone Python 3 prompt linters and repository coverage validators (using only the Python standard library):
+Five skills include standalone Python 3 prompt linters and four include repository coverage validators (using only the Python standard library):
 
 ```bash
 # Prompt linters
 python3 seedance-25/scripts/prompt_lint.py --help
 python3 h3-prompt-writing/scripts/lint_h3_prompt.py --help
+python3 kling-45-prompting/scripts/lint_kling_prompt.py --help
 python3 minimax-music-30/scripts/lint_music_prompt.py --help
+python3 suno-song-builder/scripts/prompt_lint.py --help
 
 # Skill coverage & self-test suites
 python3 seedance-25/scripts/validate_coverage.py
 python3 h3-prompt-writing/scripts/validate_coverage.py
 python3 minimax-music-30/scripts/validate_coverage.py
+python3 suno-song-builder/scripts/validate_coverage.py
+python3 kling-45-prompting/scripts/lint_kling_prompt.py --self-test
 ```
 
 Follow the chosen skill’s instructions for the correct mode, duration, input files, or runtime surface. A passing prompt check establishes structural compliance; the generated video or song still needs visual or listening review.
@@ -309,7 +308,6 @@ All authored skill files, documentation, and validation scripts in this reposito
   <p>
     <a href="https://www.instagram.com/glitterpixely"><img src=".github/assets/badge-instagram.svg" alt="Instagram @glitterpixely" height="26" /></a>
     <a href="https://x.com/glitterpixely"><img src=".github/assets/badge-x.svg" alt="X @glitterpixely" height="26" /></a>
-    <a href="https://www.tiktok.com/@glitterpixely"><img src=".github/assets/badge-tiktok.svg" alt="TikTok @glitterpixely" height="26" /></a>
   </p>
   <img src=".github/assets/footer-stamp.svg" alt="crafted with care · glitterpixely studio" width="320" />
 </div>

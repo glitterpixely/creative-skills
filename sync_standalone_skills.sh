@@ -20,6 +20,16 @@ ALL_SKILLS=(
   suno-song-builder
 )
 
+is_known_skill() {
+  local candidate="$1"
+  for allowed in "${ALL_SKILLS[@]}"; do
+    if [ "$candidate" = "$allowed" ]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
 MODE="${1:-}"
 shift || true
 
@@ -31,6 +41,10 @@ for arg in "$@"; do
       COMMIT_AFTER_PULL=true
       ;;
     *)
+      if ! is_known_skill "$arg"; then
+        echo "Unknown skill: $arg (allowed: ${ALL_SKILLS[*]})" >&2
+        exit 1
+      fi
       TARGET_SKILLS+=("$arg")
       ;;
   esac
@@ -45,6 +59,11 @@ if [ "$MODE" != "pull" ] && [ "$MODE" != "push" ]; then
   exit 1
 fi
 
+if [ -n "$(git -C "$REPO_ROOT" status --porcelain)" ]; then
+  echo "Working tree in $REPO_ROOT is not clean. Commit or stash local changes before syncing." >&2
+  exit 1
+fi
+
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
@@ -52,13 +71,16 @@ if [ "$MODE" = "pull" ]; then
   UPDATED=()
   for SKILL in "${TARGET_SKILLS[@]}"; do
     CLONE_DIR="${TMP_DIR}/${SKILL}"
+    rm -rf "$CLONE_DIR"
     echo "[pull] Fetching glitterpixely/${SKILL}..."
-    git clone --depth=1 --branch main "git@github.com:glitterpixely/${SKILL}.git" "$CLONE_DIR" >/dev/null 2>&1
+    git clone --depth=1 --branch main "git@github.com:glitterpixely/${SKILL}.git" "$CLONE_DIR" >/dev/null
     mkdir -p "${REPO_ROOT}/${SKILL}"
     rsync -a --delete \
       --exclude='.git' \
       --exclude='.github' \
       --exclude='README.md' \
+      --exclude='LICENSE' \
+      --exclude='NOTICE.md' \
       --exclude='.DS_Store' \
       --exclude='__pycache__' \
       "${CLONE_DIR}/" "${REPO_ROOT}/${SKILL}/"
@@ -73,14 +95,16 @@ if [ "$MODE" = "pull" ]; then
 
   if [ "${#UPDATED[@]}" -gt 0 ] && [ "$COMMIT_AFTER_PULL" = true ]; then
     git -C "$REPO_ROOT" add -- "${UPDATED[@]}"
-    JOINED="$(IFS=', '; echo "${UPDATED[*]}")"
+    JOINED="$(printf '%s, ' "${UPDATED[@]}")"
+    JOINED="${JOINED%, }"
     git -C "$REPO_ROOT" commit -m "sync(skills): pull updates from ${JOINED}"
   fi
 else
   for SKILL in "${TARGET_SKILLS[@]}"; do
     CLONE_DIR="${TMP_DIR}/${SKILL}"
+    rm -rf "$CLONE_DIR"
     echo "[push] Syncing ${SKILL} -> glitterpixely/${SKILL}..."
-    git clone --depth=1 --branch main "git@github.com:glitterpixely/${SKILL}.git" "$CLONE_DIR" >/dev/null 2>&1
+    git clone --depth=1 --branch main "git@github.com:glitterpixely/${SKILL}.git" "$CLONE_DIR" >/dev/null
     rsync -a --delete \
       --exclude='.git' \
       --exclude='.github' \

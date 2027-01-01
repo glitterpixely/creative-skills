@@ -52,8 +52,8 @@ Primary prompt guide: `https://docs.byteplus.com/en/docs/ModelArk/2607689` (`see
 |---|---|
 | Get the skill and `/sd25-pe` usage | `source-boundaries.md` |
 | Overall introduction, capability table, and locked vs. unlocked tasks | `source-boundaries.md` |
-| Public model ID `dreamina-seedance-2-5-260628`, endpoint, `1080p` 10-bit HEVC cap (`4K` unsupported), mono audio | `source-boundaries.md`, `SKILL.md` |
-| Online token pricing (`$6.40–$11.70` / M tokens) & two-step `480p -> 1080p` `draft_task` parameter lock | `source-boundaries.md`, `optimizer-runtime.md` |
+| Public model ID `dreamina-seedance-2-5-260628` (and `2.5 Flash`), endpoint, `1080p` 10-bit HEVC + native `4K` 10-bit (added Nov 16, 2026), mono audio | `source-boundaries.md`, `SKILL.md` |
+| Online token pricing (`$6.40–$11.70` / M tokens) & two-step `480p -> 1080p/4K` `draft_task` parameter lock | `source-boundaries.md`, `optimizer-runtime.md` |
 | `omni_reference_task_type` (`auto` / `reference` / `edit` / `extend`) & `4–30s` edit source video floor | `source-boundaries.md`, `task-contracts.md`, `prompt_lint.py` |
 | Real-human face restriction, 30-day same-account ModelArk portrait trust, & 24h URL expiry | `source-boundaries.md` |
 | Nov 7, 2026 10-item troubleshooting FAQ (`8n+1` edit frames, `yuvj420p`, chronological upload order, `normal human eyes`, `2.0->2.5` `.mov` bridge, outpaint routing) | `source-boundaries.md`, `task-contracts.md`, `prompt-architecture.md` |

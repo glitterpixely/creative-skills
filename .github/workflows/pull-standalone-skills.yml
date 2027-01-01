@@ -1,8 +1,6 @@
 name: Pull updates from standalone skill repos
 
 on:
-  schedule:
-    - cron: '0 */6 * * *'
   workflow_dispatch:
     inputs:
       skill:
@@ -31,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout glitterpixely/creative-skills
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Pull skill files from standalone repositories
         env:
@@ -58,20 +56,22 @@ jobs:
           TMP_DIR="$(mktemp -d)"
           trap 'rm -rf "$TMP_DIR"' EXIT
 
+          GIT_AUTH_ARGS=()
+          if [ -n "$SKILLS_PULL_TOKEN" ]; then
+            AUTH_B64="$(printf 'x-access-token:%s' "$SKILLS_PULL_TOKEN" | base64 -w0)"
+            GIT_AUTH_ARGS=(-c "http.https://github.com/.extraHeader=AUTHORIZATION: basic ${AUTH_B64}")
+          fi
+
           UPDATED=()
           SOURCES=()
           SKIPPED=0
 
           for SKILL in "${SKILLS[@]}"; do
             DEST="${TMP_DIR}/${SKILL}"
-            if [ -n "$SKILLS_PULL_TOKEN" ]; then
-              URL="https://x-access-token:${SKILLS_PULL_TOKEN}@github.com/glitterpixely/${SKILL}.git"
-            else
-              URL="https://github.com/glitterpixely/${SKILL}.git"
-            fi
+            URL="https://github.com/glitterpixely/${SKILL}.git"
 
-            if ! git clone --depth=1 --branch main "$URL" "$DEST" 2>/dev/null; then
-              echo "::notice::Could not clone glitterpixely/${SKILL} (likely private without SKILLS_PULL_TOKEN configured in glitterpixely/creative-skills)."
+            if ! GIT_TERMINAL_PROMPT=0 git "${GIT_AUTH_ARGS[@]}" clone --depth=1 --branch main "$URL" "$DEST"; then
+              echo "::error::Could not clone glitterpixely/${SKILL} (private repos require SKILLS_PULL_TOKEN configured in glitterpixely/creative-skills)."
               SKIPPED=$((SKIPPED + 1))
               continue
             fi
@@ -83,6 +83,7 @@ jobs:
               --exclude='.github' \
               --exclude='README.md' \
               --exclude='LICENSE' \
+              --exclude='NOTICE.md' \
               --exclude='.DS_Store' \
               --exclude='__pycache__' \
               "${DEST}/" "./${SKILL}/"
@@ -93,16 +94,28 @@ jobs:
             fi
           done
 
+          if [ "$SKIPPED" -gt 0 ]; then
+            echo "::error::${SKIPPED} standalone repository clone(s) failed; aborting without committing partial sync."
+            exit 1
+          fi
+
           if [ "${#UPDATED[@]}" -eq 0 ]; then
-            echo "All reachable standalone skills are already in sync (skipped=${SKIPPED})."
+            echo "All standalone skills are already in sync."
             exit 0
           fi
+
+          python3 h3-prompt-writing/scripts/validate_coverage.py
+          python3 seedance-25/scripts/validate_coverage.py
+          python3 minimax-music-30/scripts/validate_coverage.py
+          python3 suno-song-builder/scripts/validate_coverage.py
+          python3 kling-45-prompting/scripts/lint_kling_prompt.py --self-test
 
           git config user.name "glitterpixely"
           git config user.email "241679290+glitterpixely@users.noreply.github.com"
 
           git add -- "${UPDATED[@]}"
-          JOINED_SKILLS="$(IFS=', '; echo "${UPDATED[*]}")"
+          JOINED_SKILLS="$(printf '%s, ' "${UPDATED[@]}")"
+          JOINED_SKILLS="${JOINED_SKILLS%, }"
           JOINED_SOURCES="$(printf '%s\n' "${SOURCES[@]}")"
 
           git commit -m "sync(skills): pull updates from ${JOINED_SKILLS}" \

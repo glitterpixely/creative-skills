@@ -24,13 +24,13 @@ Citations were checked against the arXiv API on 2026-10-30. Suno's model is unpu
 - **Positive `Style` field:** only the audible traits you want: function, genre lane and contrast, tempo and groove, harmony, focal instrument roles, vocal delivery, section energy arc, mix space, one signature rule.
 - **`Exclude` field:** unwanted sounds (`stock EDM risers, trap hi-hat rolls, supersaws, heavy autotune, four-chord pop loop, stadium reverb`). Do not write `no drums` inside `Style` (NegBench analogy above).
 
-## 3. Suno v6 model, mode and slider heuristics
+## 3. Suno v6 / v6.1 model, mode and slider heuristics
 
-Official Suno sources define what `v6`, `v6-wild`, `v6-mini`, `Max Mode` and `Variety` do (see [`suno-controls.md`](suno-controls.md)). Every number below is a starting heuristic, not a provider value.
+Official Suno sources define what `v6.1`, `v6.1-wild`, `v6`, `v6-wild`, `v6-mini`, `Max Mode` and `Variety` do (see [`suno-controls.md`](suno-controls.md)). Every number below is a starting heuristic, not a provider value.
 
-| Iteration Phase | v6 Model & Mode | Weirdness | Style Influence | Audio Influence | Rationale |
+| Iteration Phase | Model & Mode | Weirdness | Style Influence | Audio Influence | Rationale |
 | --- | --- | --- | --- | --- | --- |
 | **1. Prosody / form sketch** | **`v6-mini`** (all users) | `35%–50%` | `60%–75%` | N/A | Check lyric stress, syllable density and section timing cheaply before paid-model renders. |
-| **2. Motif exploration** | **`v6-wild`** (Pro/Premier), `Variety` above 0 | `45%–65%` | `50%–70%` | N/A (or `40%–60%`) | Suno describes `v6-wild` as less predictable and more varied; use it to find hooks and textures. |
-| **3. Controlled text convergence** | **`v6`**, `Variety: 0` | `20%–40%` | `75%–90%` | N/A | Suno: `Variety: 0` keeps full control of your style tags. Change one variable per A/B batch. |
-| **4. Long-form (>2 min), cover, or owned-seed lock** | **`v6`** + **`Max Mode`** (extra credits), `Variety: 0` | `15%–35%` | `70%–85%` | `75%–90%`, avoid `100%` | Suno recommends Max Mode for songs over two minutes, close covers, style transfer, and consistent vocals; the Audio Influence range is a heuristic. |
+| **2. Motif exploration** | **`v6.1-wild`** / **`v6-wild`** (Pro/Premier/Platinum), `Variety` above 0 | `45%–65%` | `50%–70%` | N/A (or `40%–60%`) | Suno describes the `-wild` variants as less predictable and more varied; use them to find hooks and textures. |
+| **3. Controlled text convergence** | **`v6.1`** (or `v6`), `Variety: 0` | `20%–40%` | `75%–90%` | N/A | Suno: `Variety: 0` keeps full control of your style tags. Change one variable per A/B batch. |
+| **4. Long-form (>2 min), cover, or owned-seed lock** | **`v6.1`** (or `v6`) + **`Max Mode`** (extra credits), `Variety: 0` | `15%–35%` | `70%–85%` | `75%–90%`, avoid `100%` | Suno recommends Max Mode for songs over two minutes, close covers, style transfer, and consistent vocals; the Audio Influence range is a heuristic. |

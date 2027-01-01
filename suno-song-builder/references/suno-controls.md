@@ -46,12 +46,13 @@ This snapshot was re-checked on **January 1, 2027** against the official Suno v6
 
 Do not silently assume these remain current. Prefer the provider's current documentation over community syntax or older model habits.
 
-## v6 model family selection
+## v6 / v6.1 model family selection
 
 | Model Variant | Availability | Primary Use Case | Pairing with `Max Mode` & `Variety` |
 |---|---|---|---|
-| **`v6`** | Pro / Premier | Default flagship for polished songs and scores | Set **`Variety` to `0`** for strict single-variable A/B tests; enable **`Max Mode`** (extra credits) for tracks `>2 min`, covers, or style transfer. |
-| **`v6-wild`** | Pro / Premier | Motif discovery, unconventional textures, and genre-bending experiments | Leave **`Variety`** above `0` during exploration; take winning hooks back into **`v6`** to lock the arrangement. |
+| **`v6.1`** | Pro / Premier / Platinum | Current flagship (Dec 2026) for polished songs, cleaner stem isolation, sharper multilingual pronunciation, and tighter cue timing | Set **`Variety` to `0`** for strict single-variable A/B tests; enable **`Max Mode`** (extra credits) for tracks `>2 min`, covers, or style transfer. |
+| **`v6.1-wild`** / **`v6-wild`** | Pro / Premier / Platinum | Motif discovery, unconventional textures, and genre-bending experiments | Leave **`Variety`** above `0` during exploration; take winning hooks back into **`v6.1`** to lock the arrangement. |
+| **`v6`** | Pro / Premier / Platinum | Core v6 baseline (remains available alongside `v6.1`) | Same `Variety` / `Max Mode` calibration as `v6.1`. |
 | **`v6-mini`** | All users (incl. Free) | Fast lyric/prosody checks, structural timing tests, and sketching | Test lyric meter and section lengths before spending paid-model or **`Max Mode`** credits. |
 
 ## Map the fields
@@ -89,20 +90,20 @@ Put unwanted instruments, styles, vocal traits, and production qualities here. K
 
 Treat numeric slider values as iteration heuristics, never universal optimums:
 
-- **Exploration (`v6-wild` or `v6`)**: moderately higher `Weirdness` (`40–65%`), looser `Style Influence` (`50–70%`), `Variety` above `0`;
-- **Text-only convergence (`v6`)**: lower-to-moderate `Weirdness` (`20–40%`), stronger `Style Influence` (`75–90%`), `Variety` set to `0` when isolating single prompt edits;
-- **Owned audio-seed / cover / long-form lock (`v6`)**: lower `Weirdness` (`15–35%`), strong `Style Influence` (`70–85%`), strong `Audio Influence` (`75–90%`), and **`Max Mode` enabled** (extra credits) when generating tracks over 2 minutes or requiring strict vocal/structural continuity.
+- **Exploration (`v6.1-wild` / `v6-wild` or `v6.1`)**: moderately higher `Weirdness` (`45–65%`), looser `Style Influence` (`50–70%`), `Variety` above `0`;
+- **Text-only convergence (`v6.1` / `v6`)**: lower-to-moderate `Weirdness` (`20–40%`), stronger `Style Influence` (`75–90%`), `Variety` set to `0` when isolating single prompt edits;
+- **Owned audio-seed / cover / long-form lock (`v6.1` / `v6`)**: lower `Weirdness` (`15–35%`), strong `Style Influence` (`70–85%`), strong `Audio Influence` (`75–90%`), and **`Max Mode` enabled** (extra credits) when generating tracks over 2 minutes or requiring strict vocal/structural continuity.
 
 Change one control at a time in controlled A/B batches. State clearly that official documentation defines what the controls do, while any numeric starting value is a practical heuristic.
 
 ## Recommended creation loop
 
 1. Start with a human-authored title, premise, hook, motif, rhythm, lyric, or owned recording.
-2. Sketch prosody quickly in `v6-mini` or explore bold textures in `v6-wild`, then lock production in flagship `v6`.
+2. Sketch prosody quickly in `v6-mini` or explore bold textures in `v6.1-wild` / `v6-wild`, then lock production in flagship `v6.1` (or `v6`).
 3. Generate candidates with identical settings (`Variety` at `0` when testing controlled prompt deltas).
 4. Select for composition, hook, form, and performance before mix polish.
 5. Use **v6 natural-language editing** (plain-text section, ensemble, or single-word lyric fixes) or **Song Editor** section replacement before regenerating an entire track.
-6. Export WAV, up to 12 stems, or arrange directly in **Suno Studio** (using Auto-Stretch and fine semitone+cent pitch adjustment where needed).
+6. Export WAV, MIDI, up to 12 stems, or arrange directly in **Suno Studio 2.1** (using Auto-Stretch and fine semitone+cent pitch adjustment where needed).
 7. Re-record, reprogram, or overdub at least one defining part for release-oriented work.
 8. Add personal foley, room tone, automation, timing, and dynamics.
 9. Use a subtle **Remaster** only when the song itself is settled.
@@ -115,7 +116,7 @@ When explicitly asked to create songs in Suno:
 
 1. Read the available browser-control skill.
 2. Open the signed-in Suno session and inspect the live Create form.
-3. Verify model (`v6`, `v6-wild`, or `v6-mini`), mode, `Max Mode` state and the credit cost shown in the UI, `Duration` slider, `Variety` state, and privacy visible in the UI.
+3. Verify model (`v6.1`, `v6.1-wild`, `v6`, `v6-wild`, or `v6-mini`), mode, `Max Mode` state and the credit cost shown in the UI, `Duration` slider, `Variety` state, and privacy visible in the UI.
 4. Keep songs private or link-only unless the user explicitly requests publication.
 5. Use one initial batch by default; do not enable `Max Mode` (extra credits) in live UI operation unless the user authorized the higher credit spend or requested `Max Mode`.
 6. Save the exact prompt and settings with each candidate.

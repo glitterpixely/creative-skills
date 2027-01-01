@@ -21,7 +21,7 @@ from typing import Iterable, Optional
 MODEL_SPECS = {
     "4.5-preview": {"min_dur": 3, "max_dur": 45, "max_tokens": 16000},
     "4.0": {"min_dur": 3, "max_dur": 30, "max_tokens": 8000},
-    "4.0-flash": {"min_dur": 3, "max_dur": 20, "max_tokens": 8000},
+    "4.0-flash": {"min_dur": 3, "max_dur": 20, "max_tokens": None},
 }
 
 ASPECT_RATIOS = {
@@ -265,7 +265,7 @@ def lint_prompt(
     if not text.strip():
         issues.append(Issue("error", "EMPTY_PROMPT", "Prompt text is empty."))
 
-    if est_tokens > spec["max_tokens"]:
+    if spec["max_tokens"] is not None and est_tokens > spec["max_tokens"]:
         issues.append(
             Issue(
                 "error",

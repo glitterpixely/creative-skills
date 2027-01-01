@@ -4,7 +4,7 @@ The authored skill instructions, workflows, reference guides, and Python validat
 
 ## Vendored Upstream Materials & Model Checkpoint
 
-The following bundled materials were vendored from MiniMax's official `music-caption-rewriter` repository (commit `91410fb657c007ae57c60df8240f5ece5be089c7`) and are **not** re-licensed under MIT:
+The following bundled materials were vendored from `skills/music-caption-rewriter` inside MiniMax's official [`MiniMax-AI/MiniMax-Music3`](https://github.com/MiniMax-AI/MiniMax-Music3/tree/main/skills/music-caption-rewriter) repository (commit `91410fb657c007ae57c60df8240f5ece5be089c7`) and are **not** re-licensed under MIT:
 
 - `templates/` (1,000 official caption templates)
 - `references/genre-router.md` and the 18 family index files (`references/index-*.md`)

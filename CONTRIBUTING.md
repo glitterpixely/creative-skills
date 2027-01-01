@@ -13,7 +13,7 @@
 When opening an issue, please include:
 
 - **Skill & file:** Which skill folder and reference/script file are involved.
-- **Model & surface:** The model version (e.g., Seedance 2.5, MiniMax H3, Kling 4.0, Suno v6, MiniMax Music 3.0) and platform or runtime, when relevant.
+- **Model & surface:** The model version (e.g., Seedance 2.5, MiniMax H3, Kling 4.5 / 4.0, Kling Image 4.0, Suno v6.1 / v6, MiniMax Music 3.0) and platform or runtime, when relevant.
 - **Expected vs. actual:** What you expected the prompt or validator to do and what actually happened.
 - **Reproducible evidence:** A minimal example brief, validator output, or a link to the relevant official documentation.
 
@@ -33,6 +33,8 @@ When opening an issue, please include:
 python3 seedance-25/scripts/validate_coverage.py
 python3 h3-prompt-writing/scripts/validate_coverage.py
 python3 minimax-music-30/scripts/validate_coverage.py
+python3 suno-song-builder/scripts/validate_coverage.py
+python3 kling-45-prompting/scripts/lint_kling_prompt.py --self-test
 ```
 
 Keep prompt lint results separate from rendered-video inspection or listening tests—each establishes a different kind of evidence. Preserve existing source attributions and identify the source and reuse terms of any third-party material you add.
