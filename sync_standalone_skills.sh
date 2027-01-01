@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Sync skill folders between glitterpixely/skills and the 6 standalone repos
+# Sync skill folders between glitterpixely/creative-skills and the 6 standalone repos
 # using your local SSH key (no PAT required).
 #
 # Usage:
@@ -65,7 +65,7 @@ if [ "$MODE" = "pull" ]; then
 
     if [ -n "$(git -C "$REPO_ROOT" status --porcelain -- "$SKILL")" ]; then
       UPDATED+=("$SKILL")
-      echo "  -> Updated ${SKILL} in glitterpixely/skills"
+      echo "  -> Updated ${SKILL} in glitterpixely/creative-skills"
     else
       echo "  -> Already in sync"
     fi

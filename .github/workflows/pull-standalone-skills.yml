@@ -30,7 +30,7 @@ jobs:
   pull-sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout glitterpixely/skills
+      - name: Checkout glitterpixely/creative-skills
         uses: actions/checkout@v4
 
       - name: Pull skill files from standalone repositories
@@ -71,7 +71,7 @@ jobs:
             fi
 
             if ! git clone --depth=1 --branch main "$URL" "$DEST" 2>/dev/null; then
-              echo "::notice::Could not clone glitterpixely/${SKILL} (likely private without SKILLS_PULL_TOKEN configured in glitterpixely/skills)."
+              echo "::notice::Could not clone glitterpixely/${SKILL} (likely private without SKILLS_PULL_TOKEN configured in glitterpixely/creative-skills)."
               SKIPPED=$((SKIPPED + 1))
               continue
             fi

@@ -170,8 +170,8 @@ Every skill uses the portable `SKILL.md` + `references/` + `scripts/` layout and
 Clone this repository:
 
 ```bash
-git clone https://github.com/glitterpixely/skills.git
-cd skills
+git clone https://github.com/glitterpixely/creative-skills.git
+cd creative-skills
 ```
 
 Copy the skill folder you want (or symlink/clone the repository) into your agent's skills directory:
@@ -252,7 +252,7 @@ For MiniMax Music, the [genre guide](minimax-music-30/references/genre-router.md
 ## Repository Layout
 
 ```text
-skills/
+creative-skills/
 ├── .github/assets/            # Pastel studio badges, hero banner, & cards
 ├── AGENTS.md                  # Repository automation & sync conventions
 ├── CONTRIBUTING.md            # Contribution & validator checklist
@@ -298,7 +298,7 @@ Follow the chosen skill’s instructions for the correct mode, duration, input f
 
 These skills provide prompting guidance and local validation helpers. Generation runs in the relevant creative platform or runtime, using your own access. Capability notes record their sources and boundaries; check those references when a model version, interface, or feature changes.
 
-Found a broken reference, an outdated capability, or a useful improvement? [Open an issue](https://github.com/glitterpixely/skills/issues) or see the [contribution guide](CONTRIBUTING.md).
+Found a broken reference, an outdated capability, or a useful improvement? [Open an issue](https://github.com/glitterpixely/creative-skills/issues) or see the [contribution guide](CONTRIBUTING.md).
 
 ## License
 

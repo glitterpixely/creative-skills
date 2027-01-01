@@ -8,7 +8,7 @@ This repository owns these six skills: `h3-prompt-writing`, `kling-45-prompting`
 
 The owner's requested workflow is to update this repository whenever we update these skills locally. A Git-backed installation uses this checkout directly, while separate local skill directories should be kept in sync when updated.
 
-1. Confirm the checkout and origin are for `glitterpixely/skills`. Inspect the current branch, working-tree diff, and staged changes before editing. Read `CONTRIBUTING.md`.
+1. Confirm the checkout and origin are for `glitterpixely/creative-skills`. Inspect the current branch, working-tree diff, and staged changes before editing. Read `CONTRIBUTING.md`.
 2. Fetch origin. If the working tree is clean and the checked-out branch tracks the intended remote branch, use `git pull --ff-only`. Preserve existing work; never reset, overwrite, auto-stash, or force-push to resolve divergence. If concurrent edits or conflicts make intent unclear, ask the owner.
 3. Edit the relevant skill files in the checkout. If an edit was made in a separate installed copy, compare it with the checkout and transfer only the intended changes; do not blindly mirror the whole skills directory.
 4. Review the diff and run the relevant checks below. Preserve exact provider grammar and source attributions. Never commit credentials, private user materials, generated outputs, or machine-specific backups.
