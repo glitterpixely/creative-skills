@@ -253,6 +253,7 @@ creative-skills/
 ├── CONTRIBUTING.md            # Contribution & validator checklist
 ├── LICENSE                    # MIT License
 ├── README.md                  # Studio overview & quick-start guide
+├── SECURITY.md                # Security & private vulnerability reporting policy
 ├── seedance-25/               # Seedance 2.5 video directing & linter
 ├── h3-prompt-writing/         # MiniMax H3 audiovisual directing & linter
 ├── kling-45-prompting/        # Kling 4.5 Preview, 4.0 & Flash video directing & linter
