@@ -1,6 +1,6 @@
 # Suno controls and provider guidance
 
-This snapshot was re-checked on October 30, 2026 against the official v6 help article (`help.suno.com/en/articles/13924481`), the `introducing-v6` release note, and the October 2026 Studio release notes. Items marked *unconfirmed* are not stated on those official pages. Suno features drift: recheck official sources, or read the live UI, whenever the user asks for current behavior, exact limits, pricing, rights, or direct UI operation.
+This snapshot was re-checked on **January 1, 2027** against the official Suno v6 help article (`help.suno.com/en/articles/13924481`), the `introducing-v6` release note, the **December 14, 2026 `v6.1` & `v6.1-wild`** release, and the **December 21, 2026 Suno Studio 2.1** release notes. Items marked *unconfirmed* are not stated on those official pages. Suno features drift: recheck official sources, or read the live UI, whenever the user asks for current behavior, exact limits, pricing, rights, or direct UI operation.
 
 ## Contents
 
@@ -14,9 +14,10 @@ This snapshot was re-checked on October 30, 2026 against the official v6 help ar
 
 ## Current snapshot (Suno v6)
 
-- **v6 Model Family** (official): v6 replaces the older models for new generations.
-  - **`v6` (Flagship — Pro/Premier)**: "reliable, precise and consistently delivers polished music across every genre and style."
-  - **`v6-wild` (Exploration — Pro/Premier)**: "less predictable and more varied, producing unexpected, textured and ambitious results"; bring ideas back into `v6` for refinement.
+- **v6 / v6.1 Model Family** (official):
+  - **`v6.1` (Current Flagship — Pro/Premier/Platinum, Dec 14, 2026)**: evolves `v6` with crisper full-length fidelity (eliminating muffled late-track decay), cleaner stem isolation with less vocal/instrument bleed, sharper multilingual pronunciation, stronger MIDI conditioning, and tighter adherence to bracketed production cues and duet entries (same 10 credits for 2 songs).
+  - **`v6.1-wild` (Current Exploration — Pro/Premier/Platinum, Dec 14, 2026)**: pushes melodic range and fringe-genre texture further than `v6-wild` while retaining v6.1 audio clarity.
+  - **`v6` / `v6-wild` (Launch v6 — Pro/Premier)**: remain selectable alongside `v6.1` / `v6.1-wild`.
   - **`v6-mini` (All users, including Free)**: the fastest and free version of the v6 models.
 - **Credit cost** (official): each generation makes two songs for a total of 10 credits, the same as v5.5. Many image and video inputs increase the cost.
 - **Max Mode** (official): an option for any generation "when you want v6 to spend more on getting it right." It costs more credits (the help article gives no multiplier). Best for songs longer than two minutes, covers that should stay close to the original, style transfer from one song to another, and consistent vocals and style through the whole track. Standard mode is enough for quick ideas and short songs.
@@ -39,11 +40,9 @@ This snapshot was re-checked on October 30, 2026 against the official v6 help ar
   - **Voices** can model a verified recording of the creator's own voice.
   - **Remaster** refines mix polish after structure and performance are settled; it is not a songwriting repair.
   - **Stem Separation** produces up to **12 automatically detected categories**, single-instrument + complement splits, or granular Premier exports.
-- **Suno Studio Updates** (official, October 2026 Studio release note):
-  - Larger **Clip Settings** sidebar and Clip Info panel.
-  - **Fine Pitch Adjustment** in semitones plus cents (`2.38` = 2 semitones, 38 cents).
-  - **Auto-stretch** setting for audio added from the library or uploads.
-  - Timeline ruler **Grid Density & Contrast** controls; hide tracks with `Shift-H`, show them with `Shift-Alt-H`.
+- **Suno Studio 2.1 Updates** (official, Oct–Dec 2026 Studio release notes):
+  - **Studio 2.1 (Dec 21, 2026):** **Video Tracks** (upload video files to score music directly to picture inside Studio), **Vocal Tune** (built-in pitch correction for recorded/uploaded vocals), and **Actions Menu** quick shortcuts (**Split Stems**, **Convert to MIDI**, **Cover Audio**).
+  - **Oct 2026 Studio controls:** Larger **Clip Settings** sidebar and Clip Info panel; **Fine Pitch Adjustment** in semitones plus cents (`2.38` = 2 semitones, 38 cents); **Auto-stretch** setting for library/uploaded audio; timeline ruler **Grid Density & Contrast** controls (`Shift-H` hide / `Shift-Alt-H` show).
 
 Do not silently assume these remain current. Prefer the provider's current documentation over community syntax or older model habits.
 

@@ -48,5 +48,9 @@ These are vendor claims and live UI observations from the logged-in web surface 
 - `Element Library` (save character designs for repeated use in Image Sets and Kling 4.0 Video)
 - `Storyboard Preview` (*Generate Continuous Storyboards*), `View Control` (*Freely set camera angles*), `Smart Lighting` (*Smartly recreate texture, lighting, and atmosphere*), `Restyle`, `Image Enhancing`, `AI Portraits`, `Character Design`, and `Canvas` (node/agent workspace).
 
-## 3. Unspecified / Surface-Dependent Items
-The official release note does **not** specify exact pixel dimensions for every ratio at 2K/4K/8K (press coverage reports up to `10,880 x 6,144` for 16:9 8K), per-tier credit costs, file-size upload limits, seed/CFG parameters, or official REST API payload schemas. Verify those on the active web UI or developer console before promising exact numbers.
+## 3. Live Kling MCP `v1.3.7` Addendum (`kling-image-v4_0`, Verified 2027-01-01)
+- **Tools & Parameters (`text_to_image` / `image_to_image`):** `prompt` (≤15,000 tokens; server estimator: `EN words * 0.3 + non-EN chars * 0.7`), `img_resolution` (`2k` default, `4k`, `8k`), `aspect_ratio` (`auto`, `9:16`, `2:3`, `3:4`, `1:1`, `4:3`, `3:2`, `16:9`, `21:9`), `imageCount` (`1`–`9`), and `story_mode` (`"false"` default / `"true"` for a related series of `1–9` images; Long-Image Skill is not supported on MCP).
+- **MCP Reference & Element Caps (`image_to_image`):** Up to **10 combined** across `image_1..image_10` (referenced in prompt as `图片1..图片10`) and `elements` (JSON array of `{id, bindName}`, referenced in prompt as `<<<id>>>`; each Element counts toward the 10-item cap). Hard per-image media constraints: `300–65535 px` width/height, aspect ratio `0.4`–`2.5`, file size **≤ 45 MB** (`47,185,920` bytes).
+
+## 4. Unspecified / Surface-Dependent Items
+The official release note does **not** specify exact pixel dimensions for every ratio at 2K/4K/8K (press coverage reports up to `10,880 x 6,144` for 16:9 8K), per-tier credit costs, seed/CFG parameters, or standalone public REST API schemas beyond MCP. Verify those on the active web UI or developer console before promising exact numbers.

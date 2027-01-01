@@ -14,7 +14,7 @@ Identify the primary deliverable and load only the required references:
 | Deliverable Route | Scope & Output | Required Reference Loading |
 | --- | --- | --- |
 | **1. Fast `Style` / Sonic Archetype Prompt** | Copy-ready 6-Stage Studio Signal Chain `Style` block (+ optional `Exclude`) from an archetype or vibe request | Read [`references/studio-signal-chain-and-archetypes.md`](references/studio-signal-chain-and-archetypes.md). |
-| **2. Complete Suno v6 Song Package** | 1-line thesis + paste-ready `Title`, `Style`, `Lyrics`/`Instrumental structure`, `Exclude`, compact `Settings` (`v6`/`v6-wild`/`v6-mini`, `Max Mode`, `Variety`, sliders), and concise `Iteration` notes | Read [`references/studio-signal-chain-and-archetypes.md`](references/studio-signal-chain-and-archetypes.md), [`references/songcraft.md`](references/songcraft.md), [`references/suno-controls.md`](references/suno-controls.md), and [`references/controllable-song-research.md`](references/controllable-song-research.md). |
+| **2. Complete Suno v6 Song Package** | 1-line thesis + paste-ready `Title`, `Style`, `Lyrics`/`Instrumental structure`, `Exclude`, compact `Settings` (`v6.1`/`v6.1-wild`/`v6`/`v6-wild`/`v6-mini`, `Max Mode`, `Variety`, sliders), and concise `Iteration` notes | Read [`references/studio-signal-chain-and-archetypes.md`](references/studio-signal-chain-and-archetypes.md), [`references/songcraft.md`](references/songcraft.md), [`references/suno-controls.md`](references/suno-controls.md), and [`references/controllable-song-research.md`](references/controllable-song-research.md). |
 | **3. Concept, Lyrics, Hook, or Parody/Adaptation** | Premise, stressed-meter & phonetic-checked lyrics (or opt-in parody skeleton mapping), open-vowel hook, and standalone section tags | Read [`references/songcraft.md`](references/songcraft.md) and [`references/controllable-song-research.md`](references/controllable-song-research.md). |
 | **4. Instrumental / Picture Score** | Through-composed or episodic dramatic cue with edit points, dropouts, and hero passage | Read [`references/studio-signal-chain-and-archetypes.md`](references/studio-signal-chain-and-archetypes.md), [`references/songcraft.md`](references/songcraft.md), and [`references/suno-controls.md`](references/suno-controls.md). |
 | **5. Reference Originality Translation** | Appeal map + $\ge$5-dimension ($\ge$7 for famous sources) originality delta + fresh Suno v6 package | Read [`references/songcraft.md`](references/songcraft.md) and [`references/studio-signal-chain-and-archetypes.md`](references/studio-signal-chain-and-archetypes.md). |
@@ -56,9 +56,9 @@ Captions are ambiguous by default: MusicRL reports that one caption maps to very
 
 ### Step 4: Populate `Exclude` & Calibrate Suno v6 Controls (`JASCO` `arXiv:2406.10970`)
 - **`Exclude` Field**: Comma-separated list of unwanted audible traits only (e.g., `stock risers, trap hi-hat rolls, supersaws, four-chord pop loop, heavy autotune, stadium reverb, over-compressed master`).
-- **Suno v6 Model & Mode Selection (`references/suno-controls.md`)**:
-  - **`v6` (Flagship — Pro/Premier)**: Default for polished, reliable, genre-accurate production.
-  - **`v6-wild` (Experimental — Pro/Premier)**: Recommend when the user wants bold, unpredictable textures or avant-garde motif discovery before converging in core `v6`.
+- **Suno v6 / v6.1 Model & Mode Selection (`references/suno-controls.md`)**:
+  - **`v6.1` (Current Flagship — Pro/Premier/Platinum, Dec 2026)**: Default for polished production—fixes muffled audio and late-track decay, yields cleaner stem isolation with less bleed, sharper multilingual pronunciation, stronger MIDI conditioning, and tighter bracketed cue / duet timing (same 10 credits for 2 songs; core `v6` remains available alongside it).
+  - **`v6.1-wild` / `v6-wild` (Experimental — Pro/Premier/Platinum)**: Recommend when the user wants bold, unpredictable textures, wider melodic range, or fringe genres before converging in `v6.1`.
   - **`v6-mini` (Fast/All Tiers)**: Recommend for free-tier users or rapid lyric/meter/pronunciation sketching.
   - **`Variety` slider (`0` vs. above `0`)**: Set `Variety` to `0` to keep full control of style tags during controlled A/B takes; raise it for wider variation.
   - **`Max Mode` (extra credits; Suno gives no multiplier)**: Recommend for songs longer than 2 minutes, covers that stay close to the original, style transfer, and consistent vocals/style through the track.
@@ -98,8 +98,8 @@ When the user asks to build a song, score, or full prompt package, deliver in th
    ```text
    [Comma-separated unwanted instruments, styles, vocal traits, and mix habits]
    ```
-6. **Settings**: Compact summary of Model (`v6`, `v6-wild`, or `v6-mini`), Mode (`Custom`), `Instrumental` toggle, `Duration` target, `Max Mode` (`On [extra credits]` vs. `Off`), `Variety` (`0` vs. above `0`), and heuristic slider ranges (`Weirdness`, `Style Influence`, `Audio Influence`).
-7. **Iteration** (keep to 1–2 concise bullets by default; expand into full `SongEval` `arXiv:2505.10793` diagnostics, **v6 natural-language edit commands**, **Song Editor** section replacement, **Suno Studio** Auto-Stretch / cent-level pitch, 12-stem export, and **Remaster** steps when troubleshooting or requested).
+6. **Settings**: Compact summary of Model (`v6.1`, `v6.1-wild`, `v6`, `v6-wild`, or `v6-mini`), Mode (`Custom`), `Instrumental` toggle, `Duration` target, `Max Mode` (`On [extra credits]` vs. `Off`), `Variety` (`0` vs. above `0`), and heuristic slider ranges (`Weirdness`, `Style Influence`, `Audio Influence`).
+7. **Iteration** (keep to 1–2 concise bullets by default; expand into full `SongEval` `arXiv:2505.10793` diagnostics, **v6 natural-language edit commands**, **Song Editor** section replacement, **Suno Studio 2.1** Video Tracks / Vocal Tune / Actions Menu [Split Stems, Convert to MIDI, Cover Audio] / Auto-Stretch / cent-level pitch, 12-stem export, and **Remaster** steps when troubleshooting or requested).
 
 ## 4. Verification Gate & Diagnostic Repair
 

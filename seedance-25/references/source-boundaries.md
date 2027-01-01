@@ -90,8 +90,9 @@ For 1–5 subjects, single-view and multi-view sheets are supported; for 6+ subj
 
 ## BytePlus ModelArk API, pricing, Draft, & portrait rules (Nov 2026)
 
-- **Model ID & Endpoint:** `"model": "dreamina-seedance-2-5-260628"` at `POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks` (`seedance-1-5-pro-251215` retires `2026-11-11`).
-- **Output Resolution, Codec, & Mono Audio:** Supports `480p`, `720p` (default), and `1080p` (**10-bit H.265/HEVC** at `1080p`; play in QuickTime, mpv, or VLC). **`4K` output is unsupported on `Seedance 2.5`** (`4K` exists on `Seedance 2.0` only; passing `4K` to `2.5` returns an error). All ModelArk generated videos with audio output **mono** audio regardless of input channel count. Returned API `duration` floors `frames / 24` (`133` frames at `24 fps` = `5.54s` -> returns `5`).
+- **Model ID & Endpoint:** `"model": "dreamina-seedance-2-5-260628"` (and **`Seedance 2.5 Flash`**: `"dreamina-seedance-2-5-flash-261115"`, released Nov 12–15, 2026) at `POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks` (`seedance-1-5-pro-251215` retired `2026-11-11`).
+- **Output Resolution, Codec, & Mono Audio (Updated Nov–Dec 2026):** `Seedance 2.5` supports `480p`, `720p` (default), `1080p` (**10-bit H.265/HEVC**), and **native `4K` (10-bit color, added Nov 16, 2026 on BytePlus ModelArk** with `480p` Draft-to-`1080p`/`4K` promotion; verify live account/region access, as early Nov 10 docs listed `4K` as `2.0`-only). **`Seedance 2.5 Flash`** is a lower-cost (~2/3 price), faster tier capped at **`480p`/`720p`** (no `1080p`, `4K`, or Draft mode) with up to 10 images, 5 videos, and 5 audio clips. All ModelArk generated videos with audio output **mono** audio regardless of input channel count. Returned API `duration` floors `frames / 24` (`133` frames at `24 fps` = `5.54s` -> returns `5`).
+- **Newer Sibling/Successor Rollout Note (Checked Jan 1, 2027):** ByteDance released **`Seedance 2.6`** and **`Seedance 2.6 Flash`** on Dec 16, 2026 (Volcano Engine FORCE / BytePlus ModelArk) and previewed **`Seedance 3.0`** for early January 2027; verify the active model ID on the user's surface if they target `2.6+` rather than `2.5`.
 - **Explicit Task Router (`omni_reference_task_type`):** Accepts `"auto"` (default), `"reference"`, `"edit"`, or `"extend"`. Setting `"reference"`, `"edit"`, or `"extend"` explicitly validates parameter constraints synchronously at submission instead of failing mid-queue with `InvalidParameter.TaskTypeConstraint` or `InvalidParameter.TaskTypeMismatch`.
 - **Online Token Pricing (`model-pricing`):** Token usage = `(input_video_duration + output_video_duration) * width * height * 24 / 1024`.
   - *Without video input:* **\$10.70 / M tokens** (`480p` / `720p`) and **\$11.70 / M tokens** (`1080p`).
@@ -154,7 +155,7 @@ Ordinary reference generation (`omni_reference_task_type="reference"`), storyboa
 1. Seedance 2.5 responds to integer-second timestamps (`2.0` responds to shot numbering rather than timestamps) and doubles Standard single-clip duration from `15s` to `30s`.
 2. Seedance 2.5 supports multi-view subject turnaround sheets and expands asset caps from `9+3+3` (`15s`) to `30+10+10 = 50` (`30s`).
 3. Seedance 2.5 supports any input-driven aspect ratio in the inclusive range `0.4` to `2.5` (`2.0` uses six fixed output ratios) and allows audio-only + text requests.
-4. Seedance 2.5 adds `mov` output for editing/extension continuity, while `4K` resolution remains exclusive to `Seedance 2.0` (`2.5` caps at `1080p` 10-bit HEVC).
+4. Seedance 2.5 adds `mov` output for editing/extension continuity and (as of Nov 16, 2026) native `4K` 10-bit output + `480p -> 4K` Draft promotion alongside `1080p` 10-bit HEVC.
 
 Do not generalize the `0.4` to `2.5` ratio range to tasks locked to a first frame or source video.
 
@@ -162,7 +163,7 @@ Do not generalize the `0.4` to `2.5` ratio range to tasks locked to a first fram
 
 Do not state any of the following as a documented fact unless a newer primary source or live surface confirms it:
 
-- native `4K` output generation on `Seedance 2.5` (`1080p` is the documented ModelArk ceiling);
+- `1080p`, `4K`, or Draft mode on `Seedance 2.5 Flash` (capped at `480p`/`720p`);
 - standalone published `Seedance 2.5` parameter counts or internal architecture weights;
 - universal Dreamina consumer credit prices, UI character caps, or account concurrency quotas across regions;
 - frame-accurate timestamp adherence;

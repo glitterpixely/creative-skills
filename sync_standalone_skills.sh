@@ -59,7 +59,6 @@ if [ "$MODE" = "pull" ]; then
       --exclude='.git' \
       --exclude='.github' \
       --exclude='README.md' \
-      --exclude='LICENSE' \
       --exclude='.DS_Store' \
       --exclude='__pycache__' \
       "${CLONE_DIR}/" "${REPO_ROOT}/${SKILL}/"
@@ -86,7 +85,6 @@ else
       --exclude='.git' \
       --exclude='.github' \
       --exclude='README.md' \
-      --exclude='LICENSE' \
       --exclude='.DS_Store' \
       --exclude='__pycache__' \
       "${REPO_ROOT}/${SKILL}/" "${CLONE_DIR}/"

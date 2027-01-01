@@ -109,7 +109,7 @@ Read [references/task-contracts.md](references/task-contracts.md) and enforce th
 
 ### 7. Separate parameters from the prompt
 
-Keep total duration, aspect ratio, resolution (`480p`/`720p`/`1080p`; `4K` is unsupported on `Seedance 2.5`), frame rate, `omni_reference_task_type`, `draft_task`, API keys, and endpoints outside the creative prompt. On ModelArk: editing locks `ratio=adaptive` and `duration=-1` (`mov` preferred); strict first/last frame and extension lock `ratio=adaptive` with user-set duration; and Step-2 `draft_task` promotion (`480p -> 1080p`) forbids re-sending prompt, media, `seed`, `duration`, or `ratio`. Append one concise `Parameter Note:` when a requested setting conflicts with a task lock.
+Keep total duration, aspect ratio, resolution (`480p`/`720p`/`1080p`, plus native `4K` 10-bit added Nov 16, 2026 on ModelArk `Seedance 2.5`; `Seedance 2.5 Flash` caps at `480p`/`720p` with no Draft mode), frame rate, `omni_reference_task_type`, `draft_task`, API keys, and endpoints outside the creative prompt. On ModelArk: editing locks `ratio=adaptive` and `duration=-1` (`mov` preferred); strict first/last frame and extension lock `ratio=adaptive` with user-set duration; and Step-2 `draft_task` promotion (`480p -> 1080p/4K`) forbids re-sending prompt, media, `seed`, `duration`, or `ratio`. Append one concise `Parameter Note:` when a requested setting conflicts with a task lock.
 
 ### 8. Direct camera, performance, text, and audio observably
 
