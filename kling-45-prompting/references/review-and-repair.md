@@ -9,6 +9,7 @@ Review the user's supplied result against the actual brief and reference roles. 
 - **RGC Semantic Contract Check (`arXiv:2611.04916` §4.2)**: Verify every active reference has one scoped role (entity, attribute, interval), unwanted reference clothes/backgrounds/proxies are excluded by name, reference-owned traits (face geometry, voice timbre) are **not** re-described in competing prose, and all residual target facts (pose, facing, blocking, camera, timing, sound) are explicit.
 - **Spatial Graph & Interaction Graph Audit (`arXiv:2611.04916` §5.2)**: Trace every beat sentence by sentence—verify prop custody (no character using an object left elsewhere), consistent clothing/location across beats, physical preconditions before outcomes, and realistic beat count for the chosen duration.
 - **Caption Dialect & Continuity Check (`arXiv:2611.04916` §3.1, §5.1)**: Convert poetic metaphors and vague `"cinematic"` filler into declarative present-tense physical/camera/light actions; eliminate ambiguous pronouns (`he`/`she`/`it`) across shots; rewrite negative exclusions as visible positive states first.
+- **Payload Purity, Screen-Space & Header Check (`scripts/lint_kling_prompt.py`)**: Strip URLs, review tags, and human workflow commentary (`"as shown in the reference"`, `"add BGM in post"`), replace bare world compass directions (`north/east/south/west`) with camera-relative screen space (`screen-left/right`, `foreground/background`, `toward lens`), and verify `first_image` / `tail_image` dimensions stay within `≤8%` of target `aspect_ratio` with short edge `≥300px`.
 - Separate quoted dialogue (`on camera` vs. `off screen`), verbatim scene lettering (including orientation/timing), subtitles, and audio instructions.
 
 ## Inspect the result
@@ -42,6 +43,10 @@ Sort findings under VBench-2.0's five faithfulness headings ([`arXiv:2503.21755`
 | Unwanted score appears | State the allowed sound layers (tied to visible actions/timestamps) and explicitly request `No music` |
 | Label or UI copy changes or renders as texture | Quote exact verbatim characters, orientation (e.g., reversed on glass), surface placement, and readable hold timing |
 | Targeted edit shows non-response or alters untouched content (`AVE-Compass`) | Name the exact target, interval, requested change (plus cross-modal audio consequence), and explicit preservation list; reuse the source as primary |
+| Strikes feel floaty or weightless | Anchor footing and resistance on the **receiver** using the 4-phase impact chain (brace -> compress to limit -> one anchor gives way -> damage alters the next beat) before adding sparks |
+| High-speed exchange is unreadable blur | Keep the pace but separate the cause from the obstruction: open framing before the clash, delay blinding flash/smoke by a beat, or lock a brief contact hold so eyes can track the silhouette |
+| Fisheye or wide lens reads as random camera wobble | Anchor distortion to real straight hard edges (pillars, doorframes, tile seams, rivets) bowing outward at frame borders while keeping the optical center axis straight |
+| Audio climax feels muddy or flat | Pick one dominant impact sound per beat instead of scoring every pebble; insert a brief silence drop right before the peak strike and let material aftermath carry the tail |
 | Continuation restarts the action | Describe the source's final pose, motion, camera, and sound, then only the new action |
 
 Do not assert a hidden cause such as model sampling, CFG, or seed behavior without evidence. Make one coherent revision directed at the mismatch. When further generations are authorized, compare against the same brief; do not launch an indefinite retry loop or call a rewritten prompt a verified repair.
