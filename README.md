@@ -302,7 +302,7 @@ Found a broken reference, an outdated capability, or a useful improvement? [Open
 
 ## License
 
-Released under the [MIT License](LICENSE).
+All authored skill files, documentation, and validation scripts in this repository (and each individual skill folder) are released under the [MIT License](LICENSE). Vendored upstream provider files inside `h3-prompt-writing` and `minimax-music-30` remain governed by their original upstream licenses—see [h3-prompt-writing/NOTICE.md](h3-prompt-writing/NOTICE.md) and [minimax-music-30/NOTICE.md](minimax-music-30/NOTICE.md).
 
 <div align="center">
   <br />
